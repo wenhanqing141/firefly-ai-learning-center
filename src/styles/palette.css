@@ -1,0 +1,84 @@
+/* 门户、独立操作页和课堂演示共用这一套色值。 */
+:root {
+  --surface: #fff;
+  --bg: #f4f5f9;
+  --text: #182039;
+  --deep: #1d2543;
+  --soft: #596480;
+  --faint: #66718b;
+  --kicker-text: #808ba1;
+  --line: color-mix(in srgb, var(--deep) 10%, transparent);
+  --border: color-mix(in srgb, var(--deep) 15%, var(--surface));
+  --film-control: color-mix(in srgb, var(--surface) 73%, transparent);
+  --film-edge: color-mix(in srgb, var(--surface) 82%, transparent);
+  --film-shadow: 0 2px 12px color-mix(in srgb, var(--deep) 12%, transparent);
+  /* 影片底色独立于门户，单独重制片段时保持各镜头的背景一致。 */
+  --film-bg: #f7f8fc;
+  --film-review-bg: color-mix(in srgb, var(--deep) 8%, var(--film-bg));
+  --film-glow-peach: #ffb998;
+  --film-glow-pink: #fbaad8;
+  --film-journey-sky: #b9deff;
+  --film-create-bg: linear-gradient(to bottom, #faf5f9, transparent 78%), linear-gradient(110deg, #c7ccf8, #ebdeef 52%, #c2dfff);
+  --film-classroom-bg: linear-gradient(to bottom, #eff1fb, transparent 78%), linear-gradient(110deg, #ffceb5, #dfdbf4 52%, #fad4ea);
+  --film-research-top: color-mix(in srgb, var(--accent) 6%, transparent);
+  --film-evaluation-top: color-mix(in srgb, var(--film-glow-pink) 7%, var(--eval-violet) 4%);
+
+  --accent: #3b50f0;
+  /* AI 评价的图例、进度环、明细和图表共用每组的主色与亮色。 */
+  --eval-blue: #126bea;
+  --eval-sky: #20b9ee;
+  --eval-violet: #7240e6;
+  --eval-lilac: #bb72f6;
+  --eval-coral: #eb494b;
+  --eval-apricot: #ffa43e;
+  --eval-highlight: #ffe9d9;
+  --eval-highlight-edge: #ffd6bc;
+
+  --accent-ink: color-mix(in srgb, var(--accent) 68%, var(--deep));
+  --accent-subtle: color-mix(in srgb, var(--accent) 4%, var(--surface));
+  --accent-soft: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  --accent-hover: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --accent-border: color-mix(in srgb, var(--accent) 24%, var(--surface));
+  --focus-ring: color-mix(in srgb, var(--accent) 75%, var(--surface));
+  --focus-halo: color-mix(in srgb, var(--accent) 14%, transparent);
+  --scene-muted: #808ba1;
+  --scene-rule: color-mix(in srgb, var(--deep) 15%, transparent);
+  --control-bg: color-mix(in srgb, var(--deep) 5%, var(--accent-subtle));
+  --filter-edge: #e5e5e5;
+  --filter-text: #70737b;
+  --filter-selected: #000;
+  --tab-ink: var(--accent-ink);
+  --tab-tint: color-mix(in srgb, var(--accent) 14%, var(--surface));
+
+  /* Match the upper edge of the book and graduation cap illustration. */
+  --banner-sky: #a0c6fd;
+  --plaza-sky: linear-gradient(to bottom, #afd4fd, #cee6fe 48%, #e1f0ff 80%, #e4f0ff);
+
+  /* 圆底从顶部向文字带逐渐变浅，白底遮住下方的页面内容。 */
+  --launcher-sky: linear-gradient(to bottom,
+    color-mix(in srgb, var(--accent) 90%, transparent),
+    color-mix(in srgb, var(--accent) 60%, transparent) 70%), var(--surface);
+  --launcher-label: linear-gradient(transparent 70%, #6b56fd 70%, #075cff);
+  --launcher-shadow: color-mix(in srgb, var(--deep) 16%, transparent);
+
+  /* 标题沿用首屏的 120° 方向，强化影片背景中的色相。 */
+  --title-banner: linear-gradient(120deg, #1069f1, #ca10f1);
+  --title-indigo: linear-gradient(120deg, #1065f5 4%, #7334f6 52%, #cf12be 96%);
+  --title-coral: linear-gradient(120deg, #ed5808 4%, #f52558 48%, #d910a3 96%);
+  --title-aqua: linear-gradient(120deg, #008883 4%, #007adf 50%, var(--accent) 96%);
+
+  --shadow-tab: 0 2px 6px color-mix(in srgb, var(--deep) 6%, transparent),
+                0 1px 1px color-mix(in srgb, var(--deep) 4%, transparent);
+  --pop: 0 30px 95px color-mix(in srgb, var(--deep) 23%, transparent);
+  --backdrop: color-mix(in srgb, var(--deep) 38%, transparent);
+}
+
+/* 应用类型与课堂学科共用角标配色。交互课件和数学沿用默认靛蓝。 */
+.resource-card:is([data-group="虚拟仿真"], [data-group="物理"]) { --tab-tint: #d9f2f1; --tab-ink: #256460 }
+.resource-card:is([data-group="网页应用"], [data-group="语文"]) { --tab-tint: #f3e4fa; --tab-ink: #78408d }
+.resource-card[data-group="地理"] { --tab-tint: #dfeeff; --tab-ink: #355689 }
+.resource-card[data-group="生物学"] { --tab-tint: #e3f4dc; --tab-ink: #3e6a32 }
+.resource-card[data-group="英语"] { --tab-tint: #eae5ff; --tab-ink: #59459a }
+.resource-card[data-group="化学"] { --tab-tint: #daf3ff; --tab-ink: #1c607c }
+.resource-card[data-group="思想政治"] { --tab-tint: #fbe3ed; --tab-ink: #943d62 }
+.resource-card[data-group="历史"] { --tab-tint: #ffecd8; --tab-ink: #86501f }

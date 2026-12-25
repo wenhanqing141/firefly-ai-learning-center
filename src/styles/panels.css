@@ -1,0 +1,141 @@
+/* The original Firefly chat dialog retains its product styling. */
+#firefly-chat-dialog :is(.ff-history-group,.ff-thread:not([aria-current=true])){background:transparent}
+#firefly-chat-dialog .ff-thread-icon{color:inherit}
+body:has(dialog[open]){overflow:hidden}
+:root{
+  --launcher-size:144px;
+  --launcher-height:calc(var(--launcher-size) * 1.25)
+}
+/* 页尾留白不随悬浮入口的高度和屏幕宽度增加。 */
+#evaluation{margin-bottom:120px}
+@media(min-width:741px){
+  /* 播放按钮避开右下角的悬浮入口。 */
+  #evaluation .film-tools{right:calc(var(--launcher-size) + max(14px,1.85cqw))}
+}
+.firefly-chat-launcher{
+  /* 相对正文边距向右、向下各移 40px，窄屏保留安全边距。 */
+  --launcher-inset:max(calc(var(--portal-gutter) - 40px),12px,env(safe-area-inset-right,0px),env(safe-area-inset-bottom,0px));
+  --rim:calc(var(--launcher-size) / 36);
+  --radius-inner:calc(var(--launcher-size) / 2 - var(--rim));
+  right:var(--launcher-inset);bottom:var(--launcher-inset);
+  width:var(--launcher-size);height:var(--launcher-height);border-radius:50% / 36%
+}
+.firefly-launcher-badge{
+  position:absolute;inset:auto 0 0;width:100%;aspect-ratio:1;border-radius:50%;
+  border:var(--rim) solid var(--surface);background:var(--launcher-sky);
+  /* 让阴影沿触角、翅膀与圆底的整体轮廓投下。 */
+  filter:drop-shadow(0 calc(var(--rim) * 1.5) calc(var(--rim) * 2.5) var(--launcher-shadow));
+  pointer-events:none
+}
+/* 原图两侧是透明留白。翼尖可越过圆弧，只有下半身在文字带内收口。 */
+.firefly-launcher-badge img{
+  position:absolute;left:-10%;bottom:29%;width:120%;
+  height:calc(var(--launcher-height) - var(--rim) - 29%);
+  object-fit:cover;object-position:center top
+}
+.firefly-launcher-title{
+  position:absolute;inset:0;display:grid;place-items:center;padding-top:67%;
+  background:var(--launcher-label);border-radius:50%;color:var(--surface);
+  font:800 max(12px,calc(var(--launcher-size) / 9))/1.2 "Alibaba PuHuiTi 3.0 ExtraBold",var(--type);
+  white-space:nowrap;letter-spacing:0
+}
+.firefly-launcher-caption{
+  position:absolute;right:calc(100% + 12px);bottom:var(--radius-inner);
+  padding:8px 14px;border-radius:18px;white-space:nowrap;pointer-events:none;
+  font-size:13px;font-weight:500;background:var(--surface);color:var(--accent);
+  box-shadow:0 6px 20px color-mix(in srgb, var(--deep) 10%, transparent);border:1px solid var(--accent-soft);
+  opacity:0;transform:translate(8px,50%);transition:opacity .25s,transform .35s
+}
+.firefly-chat-launcher:is(:focus-visible,:hover) .firefly-launcher-caption{opacity:1;transform:translateY(50%)}
+@media(max-width:960px),(max-height:520px){
+  :root{--launcher-size:104px}
+}
+@media(max-width:740px),(max-height:400px){
+  :root{--launcher-size:84px}
+  .firefly-launcher-caption{display:none}
+}
+body dialog:not(.firefly-chat-dialog){border:0;border-radius:24px;background:#fff;box-shadow:var(--pop);font-family:var(--type);color:var(--deep)}
+body dialog:not(.firefly-chat-dialog)::backdrop{background:var(--backdrop);backdrop-filter:blur(6px)}
+body #ffLogin{width:min(405px,calc(100vw - 30px));--ink:var(--deep);background:linear-gradient(142deg,var(--accent-soft) 0,white 40%)}
+#ffLogin form{padding:32px}
+#ffLogin .ff-brand img{border-radius:9px}
+#ffLogin .ff-back{display:grid;place-items:center}
+#ffLogin .ff-back,#ffLogin svg{color:var(--soft)}
+#ffLogin #ffAccount,#ffLogin .ff-password{height:48px;border-radius:12px;border-color:var(--border);background:var(--surface);color:var(--faint)}
+#ffLogin #ffAccount.chosen,#ffLogin input{color:var(--deep)}
+#ffLogin .account-note{font-size:13px;color:var(--soft);margin:13px 0 21px;line-height:1.7}
+#ffLogin input::placeholder{color:var(--faint)}
+#ffLogin .ff-back:hover,#ffLogin #ffList button:is(:hover,:focus,[aria-selected=true]),#ffMenu button:is(:hover,:focus-visible,.active){background:var(--accent-soft);color:var(--accent)}
+#ffLogin #ffAccount[aria-expanded=true],#ffLogin #ffAccount:hover,#ffLogin .ff-password:focus-within{border-color:var(--focus-ring);box-shadow:0 0 0 3px var(--focus-halo)}
+#ffLogin #ffList,#ffMenu{border:1px solid var(--line);box-shadow:0 10px 34px color-mix(in srgb, var(--deep) 13%, transparent)}
+#ffLogin #ffList span{color:var(--faint)}
+#ffLogin .ff-submit,.primary,.preview-enter,.quiz-next{border-radius:60px;font-size:15px;font-weight:550;letter-spacing:.025em;background:var(--deep);color:white;box-shadow:none}
+#ffLogin .ff-submit:disabled,.app-upload-dialog footer .upload-confirm:disabled{background:var(--accent-hover);color:var(--soft);opacity:1}
+#ffMenu button{color:var(--deep);font-size:14px}
+#ffMenu button:nth-child(3){border-top:1px solid var(--line)}
+#ffMenu button svg{color:var(--soft)}
+#teaching-method-dialog .tm-head h2 span{color:var(--accent)}
+#teaching-method-dialog .tm-choice{border-radius:16px}
+.portal-dialog,.space-choice-dialog{width:min(415px,92vw);padding:28px}
+.portal-dialog h2,.space-choice-dialog h2{font-size:22px;margin:0 0 24px}
+.dialog-close,.space-choice-close{float:right;padding:4px}
+.space-choice-close{color:var(--soft)}
+.dialog-description{font-size:15px;line-height:1.8;color:var(--soft)}
+.dialog-actions{display:flex;justify-content:flex-end;margin-top:24px}
+.primary,.preview-enter,.square-use-task,.quiz-next{padding:11px 22px;border-radius:27px;font-size:14px}
+.space-choices{display:grid;gap:12px}
+.space-choices>*{display:flex;align-items:center;gap:12px;background:var(--lilac);color:var(--accent);border-radius:15px;padding:16px}
+.space-choices>*>.ri{margin-left:auto}
+.preview{padding:0;width:min(912px,92vw);max-width:none;max-height:92dvh;overscroll-behavior:contain}
+.preview>header{position:sticky;top:0;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:20px 24px;background:#fff;z-index:2;border-bottom:1px solid var(--line)}
+.preview>header h2{font-size:20px;font-weight:600;overflow-wrap:anywhere}
+.resource-preview-close{background:var(--lilac);color:var(--accent);font-size:14px;border-radius:32px;padding:7px 15px;white-space:nowrap}
+.resource-preview-body{display:grid;place-items:center;background:var(--bg);position:relative;padding:16px}
+.resource-preview-body:empty{display:none}
+.square-activity{display:grid;gap:16px;width:min(100%,640px);padding:clamp(16px,3vw,32px);border-radius:16px;background:var(--surface);color:var(--deep)}
+.square-activity .options{grid-template-columns:1fr}
+.square-activity .options button{border-color:var(--line);text-align:start;box-shadow:none}
+.square-activity .pill{justify-self:start}
+.activity-parameter{display:grid;gap:8px;font-weight:600}
+.activity-parameter input{width:100%;accent-color:var(--accent);min-height:32px}
+.activity-result{padding:16px;border-radius:12px;background:var(--accent-subtle);font-size:clamp(18px,2vw,24px);font-weight:600}
+.activity-note{color:var(--soft);font-size:14px}
+.large-cover{position:relative;overflow:hidden;width:100%;aspect-ratio:2;border-radius:14px}
+.full-preview{display:block;width:100%;height:auto;max-height:55dvh;object-fit:contain}
+.preview-description{color:var(--soft);padding:20px 26px 0;line-height:1.75;font-size:15px;overflow-wrap:anywhere}
+.preview footer{display:flex;justify-content:flex-end;gap:12px;padding:22px 24px}
+.square-use-task{background:var(--accent-soft);color:var(--accent)}
+.square-use-task:hover{background:var(--accent-hover)}
+.preview.is-game{width:min(490px,92vw)}
+.preview.is-game .preview-description,.preview.is-game footer{display:none}
+.is-game .resource-preview-body{background:linear-gradient(165deg,var(--accent-soft),var(--accent-subtle));padding:25px}
+.quiz{width:100%;text-align:center;color:var(--deep)}
+.quiz .round{color:var(--accent-ink);font-size:14px}
+.quiz strong{font:650 42px/1.33 var(--type);margin:14px 0 26px;display:block}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.options button{border-radius:14px;padding:14px;border:1px solid transparent;font-size:16px;background:white;box-shadow:0 5px 12px color-mix(in srgb, var(--deep) 4%, transparent)}
+.options button:enabled:hover{border-color:var(--focus-ring);color:var(--accent)}
+.options button.right{background:#d8f3e8;color:#167456;opacity:1}
+.options button.miss{background:#ffe4dd;color:#954a35}
+.feedback{display:flex;align-items:center;justify-content:center;gap:16px;font-size:14px;color:var(--soft);min-height:48px;margin-top:15px}
+.app-upload-dialog .upload-candidate[aria-checked=true]{border-color:var(--accent);outline-color:var(--accent);background:var(--accent-subtle)}
+.app-upload-dialog .upload-candidate[aria-checked=true] .upload-selection-marker{background:var(--accent);border-color:var(--accent)}
+.app-upload-dialog footer .upload-confirm{background:var(--deep);border-color:transparent;color:white}
+.app-upload-dialog footer>button{border-radius:24px}
+.app-upload-dialog .square-card-tags{display:flex;align-items:center;gap:8px}
+.app-upload-dialog .square-card-type,.app-upload-dialog .square-card-subject{display:flex;align-items:center;gap:5px;border-radius:6px;color:var(--accent);background:var(--accent-soft);padding:3px 7px;font-size:12px;font-weight:500}
+.app-upload-dialog .square-card-type svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+@media(max-width:740px){
+  body dialog:not(.firefly-chat-dialog){border-radius:18px}
+  #ffLogin form{padding:25px 22px}
+  #ffLogin .account-note{font-size:12px}
+  .preview>header{padding:14px 16px}
+  .preview>header h2{font-size:17px}
+  .preview-description,.preview footer{padding:15px 16px}
+  .preview footer{padding-top:2px;gap:7px}
+  .square-use-task,.preview-enter{font-size:13px;padding:10px 13px}
+  .is-game .resource-preview-body{padding:24px 15px 14px}
+  .quiz strong{font-size:34px}
+  .quiz .options button{padding:12px}
+}
+@media(max-width:360px){#teaching-method-dialog .tm-choice svg.tm-illustration{width:94px;height:74px}}

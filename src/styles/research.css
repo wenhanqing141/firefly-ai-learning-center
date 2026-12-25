@@ -1,0 +1,5 @@
+/* 教研场景 */
+#portal-content>#research.approved-module{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:5%;align-items:center}
+#research .a4-copy{min-width:0;max-width:none}#research .a4-copy h2{font-size:clamp(31px,3vw,44px);line-height:1.5;letter-spacing:-.025em}#research .a4-copy p{font-size:15px;line-height:1.9;color:var(--soft);margin-top:22px}
+#research .a4-copy .portal-action{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;width:auto;height:auto;min-height:50px;max-width:100%;border-radius:999px;font-size:16px;line-height:1.4;white-space:nowrap;box-sizing:border-box}#research .a4-copy .portal-action svg{display:block;position:static;margin:0;transform:none}
+#research [hidden]{display:none!important}

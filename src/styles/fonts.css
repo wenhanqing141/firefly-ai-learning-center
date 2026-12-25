@@ -1,0 +1,37 @@
+/* Keep the intermediate weights used by the portal and Canvas on the same faces. */
+@font-face {
+  font-family: "Alibaba PuHuiTi 3.0";
+  font-weight: 100 449;
+  font-display: swap;
+  src: local("AlibabaPuHuiTi_3_55_Regular"), local("Alibaba PuHuiTi 3 55 Regular"),
+       url("{{asset:fonts/AlibabaPuHuiTi-3-55-Regular.woff2}}") format("woff2");
+}
+@font-face {
+  font-family: "Alibaba PuHuiTi 3.0";
+  font-weight: 450 549;
+  font-display: swap;
+  src: local("AlibabaPuHuiTi_3_65_Medium"), local("Alibaba PuHuiTi 3 65 Medium"),
+       url("{{asset:fonts/AlibabaPuHuiTi-3-65-Medium.woff2}}") format("woff2");
+}
+@font-face {
+  font-family: "Alibaba PuHuiTi 3.0";
+  font-weight: 550 649;
+  font-display: swap;
+  src: local("AlibabaPuHuiTi_3_75_SemiBold"), local("Alibaba PuHuiTi 3 75 SemiBold"),
+       url("{{asset:fonts/AlibabaPuHuiTi-3-75-SemiBold.woff2}}") format("woff2");
+}
+@font-face {
+  font-family: "Alibaba PuHuiTi 3.0";
+  font-weight: 650 1000;
+  font-display: swap;
+  src: local("AlibabaPuHuiTi_3_85_Bold"), local("Alibaba PuHuiTi 3 85 Bold"),
+       url("{{asset:fonts/AlibabaPuHuiTi-3-85-Bold.woff2}}") format("woff2");
+}
+:root {
+  --type: "Alibaba PuHuiTi 3.0", "阿里巴巴普惠体 3.0", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-family: var(--type);
+}
+button, input, textarea, select, option, optgroup, pre, code, kbd, samp {
+  font-family: inherit;
+}
+input::file-selector-button { font-family: inherit }

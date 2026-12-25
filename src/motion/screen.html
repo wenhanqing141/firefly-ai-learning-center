@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>萤火虫 · AI学习支持中心　循环放映</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+{{style:palette}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:var(--type);color:var(--deep)}
+main{height:100vh;height:100dvh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:18px 3.5vw 30px;background:radial-gradient(ellipse at 9% 13%,var(--accent-hover),transparent 55%),radial-gradient(ellipse at 92% 81%,#e1efff,transparent 53%),linear-gradient(160deg,var(--bg),#fff5fb)}
+footer,section{width:min(100%,1510px,calc((100dvh - 121px)*16/9))}
+footer{display:flex;align-items:center;gap:9px}
+h1{font-size:18px;letter-spacing:.01em;font-weight:620;margin:0 auto 0 3px;white-space:nowrap}
+img{border-radius:9px}
+button,select,body.expanded footer{background:var(--film-control);border:1px solid var(--film-edge);box-shadow:var(--film-shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+button,select{outline-offset:2px;cursor:pointer;color:inherit;border-radius:30px;height:38px;font-family:inherit}
+button{display:grid;place-items:center;width:38px;flex:none}
+button:hover,select:hover{color:var(--accent);background:var(--surface)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--focus-ring)}
+button .ri{width:19px;height:19px}
+section{display:grid;place-items:center;position:relative;container-type:inline-size}
+select{font-size:15px;min-width:0;font-weight:500;padding:0 12px;max-width:36vw;white-space:nowrap;text-overflow:ellipsis}
+video{width:100%;height:auto;max-height:calc(100dvh - 105px);aspect-ratio:16/9;object-fit:contain;cursor:pointer;border-radius:5.8cqw;box-shadow:0 14px 75px var(--line);outline:1px solid var(--film-edge);background:var(--accent-soft)}
+video.home{aspect-ratio:2/1;border-radius:7.25cqw}
+video.reel{border-radius:6.8cqw}
+p{position:absolute;padding:20px;max-width:80%;background:var(--surface);border-radius:20px;line-height:1.7}
+p[hidden]{display:none}
+body.expanded main{padding:0;gap:0}
+body.expanded section{width:100%;height:100%;position:relative}
+body.expanded video{position:absolute;height:100%;max-height:none;box-shadow:none;border-radius:0}
+body.expanded footer{z-index:2;position:absolute;right:16px;bottom:max(env(safe-area-inset-bottom),12px);width:auto;transition:opacity .22s;padding:5px;border-radius:30px}
+body.expanded footer :is(img,h1){display:none}
+body.expanded.silent footer:not(:focus-within):not(:hover){opacity:0;pointer-events:none}
+@media(max-width:820px){h1 span{display:none}select{max-width:48vw}}
+@media(max-width:590px),(max-height:420px){h1{display:none}footer{gap:5px}img{width:27px;height:27px}footer select{flex:1;max-width:none;font-size:13px;padding-inline:7px}button{width:33px;height:33px}footer{width:100%}body.expanded footer{max-width:95vw;right:2.5vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-transparency:reduce){button,select,body.expanded footer{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style></head>
+<body>
+{{part:motion/player-icons}}
+<main>
+<section>
+<video playsinline muted loop preload="auto" disablepictureinpicture></video>
+<p role="status" hidden>找不到本地影片。请将放映页、合集、教研短片及「高清原片」文件夹放在同一目录。</p>
+</section>
+<footer>
+<img src="{{logo}}" width="34" height="34" alt="">
+<h1>萤火虫<span> · AI学习支持中心</span></h1>
+<select aria-label="选择要循环放映的演示"></select>
+<button id="play" aria-label="暂停"></button>
+<button id="volume" aria-label="开启声音"></button>
+<button id="full" aria-label="全屏"></button>
+</footer>
+</main>
+<script>
+const movies={{playlist}},v=document.querySelector('video'),list=document.querySelector('select');
+const playBtn=document.querySelector('#play'),volumeBtn=document.querySelector('#volume'),fullBtn=document.querySelector('#full');
+const err=document.querySelector('p'),body=document.body;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function bind(btn,name,mark){
+ btn.title=name;btn.setAttribute('aria-label',name);
+ btn.replaceChildren(document.getElementById('film-'+mark).content.cloneNode(true));
+}
+function refresh(){
+ bind(playBtn,v.paused?'播放':'暂停',v.paused?'play':'pause');
+ bind(volumeBtn,v.muted?'开启声音':'静音',v.muted?'muted':'sound');
+ const wide=body.classList.contains('expanded');
+ bind(fullBtn,wide?'退出全屏':'全屏',wide?'collapse':'expand');
+}
+function loadFilm(n,autoplay=true){
+ const film=movies[n];
+ list.selectedIndex=n;err.hidden=true;
+ v.setAttribute('aria-label',film.name);
+ v.classList.toggle('home',film.home===true);
+ v.classList.toggle('reel',!film.id);
+ v.src=film.src;
+ if(autoplay)v.play().catch(refresh);
+ refresh()
+}
+movies.forEach((item,i)=>list.add(new Option(item.name,String(i))));
+list.onchange=()=>loadFilm(list.selectedIndex);
+v.onplay=v.onpause=v.onvolumechange=refresh;
+v.onerror=()=>{err.hidden=false;refresh()};
+v.onclick=playBtn.onclick=()=>v.paused?v.play().catch(refresh):v.pause();
+volumeBtn.onclick=()=>{v.muted=!v.muted};
+let idle;
+function show(){
+ body.classList.remove('silent');clearTimeout(idle);
+ if(!reduced.matches)idle=setTimeout(()=>{if(!v.paused)body.classList.add('silent')},2200)
+}
+fullBtn.onclick=async()=>{
+ if(document.fullscreenElement)await document.exitFullscreen();
+ else if(body.classList.contains('expanded'))body.classList.remove('expanded');
+ else try{await document.documentElement.requestFullscreen()}catch{body.classList.add('expanded')}
+ fullBtn.blur();refresh();show()
+};
+document.addEventListener('fullscreenchange',()=>{body.classList.toggle('expanded',!!document.fullscreenElement);refresh();show()});
+for(const name of ['pointermove','pointerdown','focusin'])document.addEventListener(name,show);
+document.addEventListener('keydown',e=>{
+ show();
+ if(e.key==='Escape'&&!document.fullscreenElement){body.classList.remove('expanded');refresh()}
+ if(e.target.matches('select,button'))return;
+ if(e.code==='Space'){e.preventDefault();playBtn.click()}
+ if(e.code==='ArrowRight'||e.code==='ArrowLeft')loadFilm((list.selectedIndex+(e.code==='ArrowRight'?1:-1)+movies.length)%movies.length)
+});
+reduced.addEventListener('change',()=>{if(reduced.matches)v.pause()});
+const selected=new URLSearchParams(location.search).get('film')||'{{initial}}';
+loadFilm(Math.max(0,movies.findIndex(m=>m.id===selected)),!reduced.matches);
+</script></body></html>

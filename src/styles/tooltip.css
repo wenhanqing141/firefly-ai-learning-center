@@ -1,0 +1,8 @@
+.portal-text-tooltip{
+  position:fixed;z-index:2147483647;box-sizing:border-box;
+  width:max-content;max-width:min(360px,calc(100vw - 24px));max-height:40vh;
+  overflow:auto;overflow-wrap:anywhere;white-space:normal;
+  padding:8px 12px;border-radius:8px;background:var(--deep);color:var(--surface);
+  box-shadow:var(--shadow-tab);font:400 14px/1.55 var(--type);text-align:start;
+}
+@media(forced-colors:active){.portal-text-tooltip{border:1px solid CanvasText}}

@@ -1,0 +1,54 @@
+if(!window.__teacherPageLoading&&!new URLSearchParams(location.search).has("shareProduct")){(()=>{'use strict';
+const hero=document.querySelector('.ai-chat-container'),heroInput=document.querySelector('#firefly-question'),dialog=document.querySelector('#firefly-chat-dialog'),launcher=document.querySelector('.firefly-chat-launcher'),log=dialog.querySelector('.firefly-chat-messages'),form=dialog.querySelector('form'),draft=form.querySelector('textarea'),send=form.querySelector('[type="submit"]'),list=dialog.querySelector('.firefly-history-list'),historyToggle=dialog.querySelector('.firefly-history-toggle');
+const storageKey='firefly-portal-conversations-v1',pendingIds=new Set();let opener=null,heroGone=false,lastTopic='',threads=[],activeId=null;
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved&&Array.isArray(saved.threads)){threads=saved.threads.filter(t=>typeof t.id==='string'&&Array.isArray(t.messages)).map(t=>({...t,draft:typeof t.draft==='string'?t.draft:'',messages:t.messages.filter(m=>['user','assistant'].includes(m.role)&&typeof m.content==='string')}));activeId=saved.activeId}}catch{}
+// Restore the full text for conversation titles saved with the old 30-character limit.
+for(const thread of threads){
+ const first=thread.messages.find(message=>message.role==='user')?.content;
+ if(first && thread.title===first.slice(0,30))thread.title=first;
+}
+threads.forEach(t=>{const last=t.messages[t.messages.length-1];if(last?.role==='user')t.messages.push({role:'assistant',content:'上次回复中断了，可以重新试一次。',failed:true,question:last.content})});
+function active(){return threads.find(t=>t.id===activeId)}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify({threads,activeId}))}catch{}}
+function fresh(){const empty=threads.find(t=>!t.messages.length&&!pendingIds.has(t.id));const t=empty||{id:'chat-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),title:'新对话',messages:[],draft:'',topic:''};if(!empty)threads.unshift(t);activeId=t.id;persist();render();hideHistory();draft.focus({preventScroll:true})}
+if(!active()){const t={id:'chat-'+Date.now(),title:'新对话',messages:[],draft:'',topic:''};threads.unshift(t);activeId=t.id}
+function updateLauncher(){const visible=heroGone&&!dialog.open;launcher.classList.toggle('is-visible',visible);launcher.inert=!visible;launcher.tabIndex=visible?0:-1}
+function checkHero(){const nav=document.querySelector('nav').getBoundingClientRect();const second=document.querySelector('#apps').getBoundingClientRect();heroGone=document.body.classList.contains('square-page')||second.top<=nav.bottom+Math.min(120,innerHeight*.22);updateLauncher()}
+const observer=new IntersectionObserver(checkHero,{threshold:[0,1],rootMargin:'-80px 0px 0px 0px'});observer.observe(hero);window.addEventListener('scroll',checkHero,{passive:true});window.addEventListener('resize',()=>{checkHero();if(innerWidth>700)hideHistory()},{passive:true});checkHero();
+function resizeDraft(){draft.style.height='42px';draft.style.height=Math.min(120,Math.max(42,draft.scrollHeight))+'px';send.disabled=pendingIds.has(activeId)||!draft.value.trim()}
+function bottom(){log.scrollTop=log.scrollHeight}
+function hideHistory(){dialog.querySelector('.firefly-chat-shell').inert=false;dialog.classList.remove('history-open');historyToggle.setAttribute('aria-expanded','false')}
+function renderHistory(){list.replaceChildren();threads.filter(t=>t.messages.length).forEach(t=>{const button=document.createElement('button');button.type='button';button.className='firefly-history-item';button.textContent=t.title;button.setAttribute('aria-current',String(t.id===activeId));button.addEventListener('click',()=>{activeId=t.id;persist();render();hideHistory();draft.focus({preventScroll:true})});list.append(button)});if(!list.children.length){const empty=document.createElement('p');empty.className='firefly-history-empty';empty.textContent='还没有历史对话';list.append(empty)}}
+function turn(role,text,pending=false){const row=document.createElement('div');row.className='firefly-chat-turn'+(pending?' is-pending':'');row.dataset.role=role;const label=document.createElement('span');label.className='firefly-chat-turn-label';label.textContent=role==='user'?'你':'萤火虫';const bubble=document.createElement('p');bubble.className='firefly-chat-bubble';bubble.textContent=text;row.append(label,bubble);log.append(row);return row}
+function render(){const t=active();log.replaceChildren();if(!t.messages.length){const welcome=document.createElement('div');welcome.className='firefly-chat-welcome';const portrait=document.createElement('img');portrait.src=dialog.querySelector('img')?.src||'';portrait.alt='';portrait.width=56;portrait.height=56;portrait.className='firefly-welcome-portrait';welcome.append(portrait);const h=document.createElement('h3');h.textContent='你好，我是萤火虫';const p=document.createElement('p');p.textContent='教学想法、学习困惑，都可以从这里聊起';welcome.append(h,p);log.append(welcome)}else{t.messages.forEach(m=>{const row=turn(m.role,m.content);if(m.failed){const retry=document.createElement('button');retry.type='button';retry.className='firefly-chat-retry';retry.textContent='重试';retry.addEventListener('click',()=>{if(pendingIds.has(t.id))return;t.messages=t.messages.filter(x=>x!==m);reply(t,m.question)});row.append(retry)}});if(pendingIds.has(t.id))turn('assistant','正在回复',true)}draft.value=t.draft||'';resizeDraft();renderHistory();bottom()}
+function open(){if(dialog.open)return;opener=document.activeElement;dialog.showModal();document.body.classList.add('firefly-chat-open');updateLauncher();render();requestAnimationFrame(()=>draft.focus({preventScroll:true}))}
+dialog.querySelector('.firefly-chat-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('cancel',e=>{if(dialog.classList.contains('history-open')){e.preventDefault();hideHistory();historyToggle.focus()}});dialog.addEventListener('close',()=>{hideHistory();document.body.classList.remove('firefly-chat-open');checkHero();(heroGone?launcher:opener)?.focus({preventScroll:true})});launcher.addEventListener('click',open);
+historyToggle.addEventListener('click',()=>{const shown=dialog.classList.toggle('history-open');historyToggle.setAttribute('aria-expanded',String(shown));dialog.querySelector('.firefly-chat-shell').inert=shown;if(shown)dialog.querySelector('.firefly-chat-new').focus()});dialog.querySelectorAll('.firefly-history-close,.firefly-history-scrim').forEach(b=>b.addEventListener('click',()=>{hideHistory();historyToggle.focus()}));dialog.querySelector('.firefly-chat-new').addEventListener('click',fresh);
+// Local prototype replies, consistent with the V5.1 demonstration. No external request.
+function demoReply(text){
+ if(/浮力/.test(text)){lastTopic='浮力';return '可以从排开液体的体积想起：F浮 = ρ液gV排。液体相同、排开体积相同时，浮力就相同。你想比较完全浸没和部分浸入的情况吗？'}
+ if(/平移/.test(text)){lastTopic='平移';return '把 y = x² 改写为 y = (x − h)² + k：h 决定左右平移，k 决定上下平移。例如 y = (x − 3)² 是向右平移 3 个单位。你可以给我一个想判断的式子。'}
+ if(/二次|函数|开口/.test(text)){lastTopic='函数';return '先看二次项系数 a：a > 0 时开口向上，a < 0 时开口向下。再看顶点和对称轴，就能逐步判断图像。你现在卡在哪一步？'}
+ if(/备课|教学|老师|课堂设计/.test(text)){lastTopic='教学';return '可以先明确这节课希望学生学会什么，再组织资源和活动：\n\n1. 用一个问题了解学生已有的认识。\n2. 围绕目标安排讲解、探究或练习。\n3. 用任务或作品检验理解，并安排反馈。\n\n你准备哪个学科、哪个年级的内容？'}
+ if(/任务|路径|计划|复习/.test(text)){lastTopic='计划';return '可以从门户的“个性化学习路径”开始，选择测评、目标、兴趣或 AI 推荐，预览路径后再生成学习任务。\n\n你希望补齐薄弱知识、准备阶段复习，还是探索一个兴趣主题？'}
+ if(lastTopic==='浮力'&&/浸|体积|完全|部分/.test(text))return '同一个物体从部分浸入到完全浸没，排开液体的体积逐渐增大，浮力也随之增大；完全浸没后，继续增加深度，排开体积不变。这里默认液体密度保持不变。';
+ if(lastTopic==='教学')return '可以把这部分内容分成“了解起点 → 学习活动 → 任务反馈”三个环节。先确定学生要形成的理解，再选择适合的资源与任务。你更想细化哪个环节？';
+ return '我们先把问题具体化：你正在教或学哪个知识点，已经尝试了什么？也可以把题目发来，我们从你的思路继续。';
+}
+async function reply(t,text){pendingIds.add(t.id);if(activeId===t.id)render();try{const provider=window.fireflyPortalChatProvider;lastTopic=t.topic||'';const answer=typeof provider==='function'?await provider({message:text,messages:t.messages.filter(m=>!m.failed).map(m=>({role:m.role,content:m.content}))}):await new Promise(resolve=>setTimeout(()=>{lastTopic=t.topic||'';const result=demoReply(text);t.topic=lastTopic;resolve(result)},700));if(typeof answer!=='string'||!answer.trim())throw Error('empty');t.messages.push({role:'assistant',content:answer})}catch{t.messages.push({role:'assistant',content:'这次回复没有完成，请再试一次。',failed:true,question:text})}finally{pendingIds.delete(t.id);persist();if(activeId===t.id)render();else renderHistory()}}
+function submit(text){const t=active();if(pendingIds.has(t.id)||!text)return;if(!t.messages.length)t.title=text;t.messages.push({role:'user',content:text});t.draft='';t.updatedAt=Date.now();threads=[t,...threads.filter(x=>x!==t)];persist();reply(t,text)}
+// Hero-only controls. Skill contents are deliberately pending user definition.
+const heroBox=hero.querySelector('.chat-input-wrapper'),thinking=hero.querySelector('.hero-thinking'),model=hero.querySelector('.hero-model');
+hero.querySelector('.hero-add').addEventListener('click',()=>window.ffPickAttachment?.(heroBox));
+try{thinking.setAttribute('aria-pressed',String(localStorage.getItem('firefly.portal.deepThinking')==='true'))}catch{}
+thinking.addEventListener('click',()=>{const enabled=thinking.getAttribute('aria-pressed')!=='true';thinking.setAttribute('aria-pressed',String(enabled));try{localStorage.setItem('firefly.portal.deepThinking',String(enabled))}catch{}});
+model.addEventListener('click',()=>window.ffModelMenu?.(model));
+function closeHeroMenu(){heroBox.querySelector('.ff-model-menu')?.remove();model.setAttribute('aria-expanded','false')}
+document.addEventListener('click',event=>{if(!heroBox.contains(event.target))closeHeroMenu()});
+hero.addEventListener('keydown',event=>{if(event.key==='Escape'&&heroBox.querySelector('.ff-model-menu')){event.preventDefault();closeHeroMenu();model.focus()}});
+hero.addEventListener('submit',closeHeroMenu);
+heroInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();hero.requestSubmit()}});
+hero.addEventListener('submit',e=>{e.preventDefault();const text=heroInput.value.trim();open();if(text){if(pendingIds.has(activeId)){active().draft=text;render()}else{submit(text);heroInput.value=''}}});form.addEventListener('submit',e=>{e.preventDefault();submit(draft.value.trim())});draft.addEventListener('input',()=>{active().draft=draft.value;persist();resizeDraft()});draft.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();form.requestSubmit()}});render();
+window.fireflyPortalChatReady=true;if(window.__portalChatQueued){window.__portalChatQueued=false;hero.requestSubmit();}
+})();
+}

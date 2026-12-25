@@ -1,0 +1,44 @@
+/* Keep the link and its icon box stationary while the glyph changes over. */
+:is(.story-links button,.square-link,.plaza-back,
+    .dialog-close,.upload-empty a,.upload-change-cover,
+    .portal-auth.ff-user,.ff-history-group,.ff-thread:not([aria-current=true]),
+    .ff-model-button,.ff-model-menu button,.ask-trigger,.preview-ask,:where(#return)){
+  --link-motion:.32s cubic-bezier(.3,.12,.47,1);
+  --link-accent:var(--accent);
+  color:var(--deep);text-decoration:none;transition:color var(--link-motion);
+  @media (prefers-reduced-motion:reduce){transition:none}
+  @media (hover:hover){
+    &:not(:disabled,[aria-disabled=true]):hover{color:var(--link-accent)}
+  }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+    /* A zero-blur copy sits one 24-unit Remix viewBox behind the original. */
+    & > .ri{overflow:hidden;--dx:24px;--dy:-24px}
+    & > .ri-arrow-up-line,& > .ri-upload-2-line{--dx:0px}
+    & > .ri-arrow-left-line,& > .ri-arrow-left-s-line{--dx:-24px;--dy:0px}
+    & > .ri-arrow-right-line{--dy:0px}
+    & > .ri-arrow-down-s-line{--dx:0px;--dy:24px}
+    & > .ri > path{
+      fill:var(--deep);
+      filter:drop-shadow(calc(0px - var(--dx)) calc(0px - var(--dy)) 0 var(--link-accent));
+      transition:transform var(--link-motion);
+    }
+    &:not(:disabled,[aria-disabled=true]):hover > .ri > path{transform:translate(var(--dx),var(--dy))}
+  }
+}
+
+/* Shared type size for portal controls, including controls added by dialogs. */
+.lilac-root{
+  --control-text-size:16px;
+}
+.lilac-root :is(button, [role="button"], input:is([type="button"], [type="submit"], [type="search"]),
+               [role="searchbox"], #firefly-question, .nav-links a, .skip-link, .plaza-back,
+               .square-link, .square-manage, a.pill, .space-choices a, .upload-empty a){
+  font-size:var(--control-text-size) !important;
+}
+.lilac-root :is(button:not(.resource-card,.upload-candidate,.mini), .space-choices a, [role="button"])
+  :is(span,strong,small,b,em,p):not(svg *){
+  font-size:var(--control-text-size) !important;
+}
+.lilac-root :is(input[type="search"], [role="searchbox"], #firefly-question)::placeholder{
+  font-size:var(--control-text-size);
+}

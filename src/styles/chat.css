@@ -1,0 +1,216 @@
+/* 门户对话入口由滚动位置和对话框状态共同控制。 */
+.firefly-chat-launcher{position:fixed;z-index:80;display:block;border:0;padding:0;background:none;opacity:0;visibility:hidden;transform:translateY(24px) scale(.84);transform-origin:right bottom;transition:opacity .38s ease,transform .55s cubic-bezier(.16,1,.3,1),visibility .38s;pointer-events:none}
+.firefly-chat-launcher.is-visible{opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:auto}.firefly-chat-launcher:active{transform:scale(.96)}
+.firefly-chat-dialog{padding:0;border:0;border-radius:28px;width:min(760px,calc(100vw - 48px));max-width:none;max-height:none;color:var(--ink);background:var(--paper);box-shadow:0 30px 100px #30271f40;overflow:hidden}.firefly-chat-dialog::backdrop{background:#30271f66;backdrop-filter:blur(5px)}.firefly-chat-dialog[open]{animation:firefly-dialog-in .32s cubic-bezier(.16,1,.3,1)}.firefly-chat-shell{display:flex;flex-direction:column;height:min(710px,calc(100dvh - 72px))}.firefly-chat-header{display:flex;align-items:center;gap:13px;padding:22px 28px;border-bottom:1px solid var(--line);background:linear-gradient(110deg,#fffaf2,#fff0da)}.firefly-chat-header>img{border-radius:12px}.firefly-chat-header h2{font-family:inherit;font-size:19px;line-height:1.45}.firefly-chat-header span{font-size:12px;color:#78614e}.firefly-chat-close{margin-left:auto;align-self:center;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#78614e}.firefly-chat-close:hover{background:#f4e3ce}.firefly-chat-dialog svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.firefly-chat-messages{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:26px 30px;scrollbar-width:thin;scrollbar-color:#d6b895 transparent;outline-offset:-4px}.firefly-chat-welcome{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100%;padding:35px 0;color:#745b45}.firefly-welcome-spark{color:#ee751b;margin-bottom:15px}.firefly-welcome-spark svg{width:36px;height:36px}.firefly-chat-welcome h3{font-size:27px;color:var(--ink);margin-bottom:10px}.firefly-chat-welcome p{font-size:14px}.firefly-chat-turn{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:22px;animation:firefly-message-in .24s ease-out}.firefly-chat-turn[data-role="user"]{align-items:flex-end}.firefly-chat-turn-label{font-size:12px;line-height:1.4;color:#826c57;margin-bottom:7px}.firefly-chat-bubble{margin:0;max-width:91%;padding:15px 18px;background:#f7efe3;border-radius:4px 18px 18px;font-size:15px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}.firefly-chat-turn[data-role="user"] .firefly-chat-bubble{background:#ffead4;border-radius:18px 4px 18px 18px}.firefly-chat-turn.is-pending .firefly-chat-bubble{color:#80664d}.firefly-chat-turn.is-pending .firefly-chat-bubble:after{content:"…";display:inline-block;animation:firefly-thinking 1.2s infinite}.firefly-chat-retry{margin-top:8px;padding:4px 12px;background:transparent;border:1px solid #dbc1a1;border-radius:12px;font:inherit;font-size:13px}.firefly-chat-compose{padding:12px 28px 18px;background:var(--paper)}.firefly-compose-box{display:flex;align-items:flex-end;gap:10px;padding:10px 10px 10px 18px;border:1px solid #e4c9a7;border-radius:22px;background:white;transition:border-color .2s,box-shadow .2s}.firefly-compose-box:focus-within{border-color:#ee842f;box-shadow:0 0 0 3px #ff790014}.firefly-chat-compose textarea{resize:none;flex:1;min-width:0;height:42px;max-height:120px;line-height:24px;padding:9px 0;border:0;outline:none;color:var(--ink);font:15px/24px var(--type);background:transparent;caret-color:#dd6600;scrollbar-width:thin}.firefly-chat-compose textarea::placeholder{color:#887563}.firefly-chat-compose button[type="submit"]{flex:none;display:grid;place-items:center;width:42px;height:42px;border:0;border-radius:50%;background:var(--orange);color:#fff}.firefly-chat-compose button:disabled{background:#f0e5d8;color:#a48a6f;cursor:default}.firefly-chat-keyhint{display:block;text-align:right;color:#877462;font-size:11px;margin-top:8px}.sr-chat-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body.firefly-chat-open{overflow:hidden}
+@keyframes firefly-dialog-in{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}@keyframes firefly-message-in{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes firefly-thinking{50%{opacity:.35}}
+@media(max-width:600px){.firefly-chat-dialog{width:calc(100vw - 24px);border-radius:24px}.firefly-chat-shell{height:min(700px,calc(100dvh - 28px))}.firefly-chat-header{padding:17px 18px}.firefly-chat-messages{padding:22px 18px}.firefly-chat-compose{padding:10px 14px 14px}.firefly-chat-bubble{max-width:96%;font-size:15px}.firefly-chat-keyhint{display:none}.firefly-chat-welcome p{max-width:240px}.firefly-chat-compose textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.firefly-chat-launcher,.firefly-launcher-caption{transition:none}.firefly-chat-dialog[open],.firefly-chat-turn,.firefly-chat-turn.is-pending .firefly-chat-bubble:after{animation:none}}
+/* 左侧会话列表，窄屏按需展开。 */
+.firefly-chat-dialog{width:min(1010px,calc(100vw - 48px))}.firefly-chat-layout{display:flex;position:relative}.firefly-chat-shell{flex:1;min-width:0}.firefly-chat-history{flex:none;width:224px;background:#f7f0e6;padding:25px 16px;display:flex;flex-direction:column;min-height:0;max-height:min(710px,calc(100dvh - 72px));border-right:1px solid #ecdfcd}.firefly-history-heading{display:flex;align-items:center;justify-content:space-between;margin:0 10px 20px}.firefly-history-heading h3{font-family:inherit;font-size:15px}.firefly-chat-new{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;padding:10px 8px;border:1px solid #dec8ac;border-radius:14px;background:#fffaf2;font-size:14px;font-weight:600;color:#8c4d18;margin-bottom:22px}.firefly-chat-new:hover{background:#ffebd3}.firefly-chat-new svg{width:18px;height:18px}.firefly-history-list{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d6b895 transparent;min-height:0}.firefly-history-item{display:block;width:100%;padding:12px 13px;text-align:left;border:0;border-radius:10px;background:transparent;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px;color:#705b46;margin-bottom:5px}.firefly-history-item:hover{background:#eee2d1}.firefly-history-item[aria-current="true"]{background:#ffe1bf;color:#70380e;font-weight:600}.firefly-history-empty{font-size:12px;color:#806e5b;padding:5px 10px}.firefly-history-close,.firefly-history-toggle,.firefly-history-scrim{display:none}
+@media(max-width:700px){.firefly-chat-dialog{width:calc(100vw - 24px)}.firefly-chat-history{position:absolute;inset:0 auto 0 0;z-index:3;width:min(252px,80%);max-height:none;transform:translateX(-101%);visibility:hidden;transition:transform .32s cubic-bezier(.16,1,.3,1),visibility .32s}.history-open .firefly-chat-history{transform:none;visibility:visible}.firefly-history-close,.firefly-history-toggle{display:grid;place-items:center;flex:none;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#705b46}.firefly-history-close{width:28px;height:28px}.firefly-chat-header{gap:10px}.firefly-chat-header>img{width:32px;height:32px;border-radius:10px}.firefly-chat-header h2{font-size:17px}.firefly-chat-header span{font-size:11px}.firefly-history-scrim{position:absolute;inset:0;z-index:2;background:#30271f55;border:0;opacity:0;pointer-events:none;display:block;visibility:hidden;transition:opacity .25s,visibility .25s}.history-open .firefly-history-scrim{opacity:1;pointer-events:auto;visibility:visible}.firefly-history-heading{margin-bottom:20px}}
+@media(prefers-reduced-motion:reduce){.firefly-chat-history,.firefly-history-scrim{transition:none}}
+
+/* 2026-11-27 · Shared assistant appearance from the supplied Figma screenshot. */
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog{--ff-blue:#3375ff;--ff-text:#232630;--ff-muted:#737987;--ff-line:#eceef2;inset:0;margin:auto;width:min(1440px,calc(100vw - 112px));height:min(920px,calc(100dvh - 80px));max-width:none;max-height:none;border:0;border-radius:20px;background:#fff;color:var(--ff-text);box-shadow:0 24px 80px #171c2a26;padding:0;overflow:hidden;transform:none!important;font-family:var(--type)}
+.firefly-chat-dialog.ff-dialog::backdrop{background:#0007;backdrop-filter:none}body.assistant-on .v5-ai-backdrop{background:#0007;backdrop-filter:none}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-layout{display:grid;grid-template-columns:260px minmax(0,1fr);height:100%;width:100%;min-height:0;flex:1;position:relative}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-sidebar{width:auto;max-height:none;height:100%;min-height:0;display:flex;position:relative;inset:auto;flex-direction:column;background:#fff;border-right:1px solid var(--ff-line);padding:20px 12px 16px;transform:none;visibility:visible}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-brand{display:flex;align-items:center;gap:11px;min-height:46px;margin:0 7px 25px;padding:0;flex:none}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-brand>img,:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .assistant-portrait{height:42px;width:42px;flex:none;border:0;border-radius:10px;background:transparent;overflow:hidden}
+#assistantPanel.ff-dialog .assistant-portrait img{height:42px;width:42px;object-fit:contain}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-brand h2,:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .assistant-name{font:600 17px/1.5 var(--type);color:var(--ff-text);margin:0;white-space:nowrap}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .assistant-identity-copy p{font:12px/1.6 var(--type);color:var(--ff-muted);margin:1px 0 0;white-space:nowrap}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-sidebar-toggle{margin-left:auto;flex:none}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog :is(.ff-sidebar-toggle,.ff-history-toggle,.ff-fullscreen,.ff-close,.ff-tools-close){display:grid;place-items:center;width:32px;height:32px;padding:6px;border:0;border-radius:7px;color:#747b87;background:transparent;box-shadow:none}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog button{font-family:inherit;transition:background .18s,color .18s;box-shadow:none}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog button:focus-visible{outline:2px solid var(--ff-blue);outline-offset:2px}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog svg{width:20px;height:20px;margin:0;flex:none}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog :is(.ff-sidebar-toggle,.ff-history-toggle,.ff-fullscreen,.ff-close,.ff-tools-toggle):hover{background:#f2f4f8;color:#303744}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-new{display:flex;align-items:center;gap:10px;min-height:44px;flex:none;width:100%;margin:0 0 20px;padding:10px 12px;border:0;border-radius:8px;background:white;color:#2b3039;font-size:14px;font-weight:600;text-align:left;justify-content:flex-start}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-new:hover{background:#f5f7fa}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-section-label{flex:none;border-top:1px solid var(--ff-line);padding:19px 9px 9px;margin:0;font:600 13px/1.5 var(--type);color:#363b45}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-thread-list{flex:1;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#d6dae2 transparent}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-thread{display:flex;align-items:center;gap:9px;width:100%;min-height:42px;margin:0 0 2px;padding:10px 11px;border:0;border-radius:10px;background:white;color:#353a45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;text-align:left;font-weight:400}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-thread:hover{background:#f7f8fa}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-thread:is([aria-current="true"],.selected){background:#edf3ff;color:var(--ff-blue);font-weight:600}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-thread-icon{display:flex;flex:none;color:#969ca7}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-thread-icon svg{height:16px;width:16px}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-thread[aria-current="true"] .ff-thread-icon{color:var(--ff-blue)}
+#assistantPanel.ff-dialog .ff-thread strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:inherit;color:inherit;min-width:0}#assistantPanel.ff-dialog .ff-thread small{display:none}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-main{height:100%;min-width:0;min-height:0;display:flex;flex-direction:column;background:#fff;position:relative;flex:1}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-toolbar{height:52px;min-height:52px;flex:none;padding:10px 15px;margin:0;border:0;background:#fff;display:flex;align-items:center;gap:4px;justify-content:flex-end}
+#assistantPanel.ff-dialog .assistant-header-actions{display:contents}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-history-toggle,:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-mobile-brand{display:none}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-fullscreen{margin-left:auto}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-close{margin-left:0}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-messages{min-height:0;flex:1;height:auto;max-height:none;overflow:auto;overscroll-behavior:contain;padding:8px clamp(28px,5vw,88px) 20px;background:#fff;scrollbar-width:thin;scrollbar-color:#d6dae2 transparent;scroll-padding:20px;margin:0}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog :is(.firefly-chat-turn,.assistant-turn){margin:0 0 27px;max-width:100%;font-size:15px;line-height:1.9;color:var(--ff-text);border:0;border-radius:0;padding:0;background:none;display:flex;flex-direction:column;align-items:flex-start}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog :is(.firefly-chat-turn-label,.speaker-name){display:none}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog :is(.firefly-chat-bubble,.from-assistant>div:not(.assistant-tool-card)){max-width:100%;padding:0;border:0;background:transparent;border-radius:0;font-size:15px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ff-text);margin:0}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog :is(.firefly-chat-turn[data-role="user"],.assistant-turn.from-user){align-items:flex-end;margin-left:8%;background:none;padding:0;color:var(--ff-text)}
+.firefly-chat-dialog.ff-dialog .firefly-chat-turn[data-role="user"] .firefly-chat-bubble,#assistantPanel.ff-dialog .from-user>div{display:block;max-width:90%;background:#f6f7f9!important;border:0!important;padding:11px 18px;border-radius:22px!important;color:#30343e!important;white-space:pre-wrap;overflow-wrap:anywhere}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog :is(.firefly-chat-welcome,.v5-ai-welcome){border:0;background:none;border-radius:0;text-align:center;padding:0 8px;min-height:calc(100% - 64px);display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--ff-muted)}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog :is(.firefly-chat-welcome,.v5-ai-welcome) h2,:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .firefly-chat-welcome h3{font:600 26px/1.6 var(--type);color:var(--ff-text);margin-bottom:10px}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog :is(.firefly-chat-welcome,.v5-ai-welcome) p{max-width:520px;font-size:14px;line-height:1.9;color:var(--ff-muted)}
+#assistantPanel.ff-dialog .v5-ai-suggestions{justify-content:center;margin:15px 0 0;gap:8px}#assistantPanel.ff-dialog .v5-ai-suggestions button{border:1px solid #e9ecf2;background:white;color:#626b7c;padding:7px 12px;border-radius:16px}
+#assistantPanel.ff-dialog .v5-ai-context{display:none}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-composer{display:block;position:relative;flex:none;margin:0;padding:14px clamp(22px,4.3vw,72px) 24px;background:white;border:0;border-radius:0}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-compose-box{display:flex;position:relative;flex-direction:column;align-items:stretch;gap:0;min-height:130px;border:1px solid #dfe3eb;border-radius:18px;background:#fff;padding:15px 18px 12px;box-shadow:0 6px 22px #20274406}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-compose-box:focus-within{border-color:#a9bde9;box-shadow:0 0 0 3px #3375ff08}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog :is(#aiText,#firefly-chat-draft){display:block;flex:none;height:66px!important;min-height:66px;max-height:150px;resize:none;width:100%;min-width:0;border:0!important;outline:none!important;box-shadow:none;background:none;color:var(--ff-text);font:15px/1.8 var(--type);padding:0 0 8px;margin:0;caret-color:var(--ff-blue)}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog textarea::placeholder{color:#838a99}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-submit{align-self:flex-end;display:grid;place-items:center;width:36px;height:36px;min-height:36px;padding:8px;flex:none;border:0;border-radius:50%;background:var(--ff-blue);color:white;opacity:1}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-submit:disabled{background:#a4bfff;color:#fff;opacity:1;cursor:default}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-submit svg{width:22px;height:22px}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog :is(.firefly-chat-keyhint,.v5-ai-key-hint){display:none}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-tools-toggle{position:absolute;left:17px;bottom:14px;display:grid;place-items:center;width:32px;height:32px;padding:6px;background:white;border:1px solid #e8ebf0;border-radius:9px;color:#555e6f}
+#assistantPanel.ff-dialog .ff-learning-tools{display:none;position:absolute;left:24px;bottom:173px;z-index:5;width:min(330px,calc(100% - 48px));max-height:calc(100% - 230px);overflow:auto;padding:18px;background:white;border:1px solid var(--ff-line);box-shadow:0 12px 40px #171c2a1a;border-radius:16px}
+#assistantPanel.ff-dialog.ff-tools-open .ff-learning-tools{display:block}#assistantPanel.ff-dialog .ff-tools-close{float:right}#assistantPanel.ff-dialog .ff-learning-tools>h2{font-size:15px;color:var(--ff-text);margin-bottom:15px}#assistantPanel.ff-dialog .v5-ai-recommend-card{width:100%;padding:12px;margin-bottom:8px;border-color:#eceef2}#assistantPanel.ff-dialog .v5-rec-heading strong{color:var(--ff-text)}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog.ff-sidebar-collapsed .ff-layout{grid-template-columns:minmax(0,1fr)}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog.ff-sidebar-collapsed .ff-sidebar{display:none}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog.ff-sidebar-collapsed .ff-history-toggle{display:grid;margin-right:auto}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog.ff-expanded{width:calc(100vw - 24px);height:calc(100dvh - 24px);max-width:none;max-height:none}
+/* The old brand button must stay inside the personal sidebar, never overlap the topbar. */
+body>header .brand{width:100%;min-width:0;max-width:100%;box-sizing:border-box;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
+@media(max-width:1100px){:is(#assistantPanel,.firefly-chat-dialog).ff-dialog{width:calc(100vw - 48px);height:calc(100dvh - 48px)}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-layout{grid-template-columns:220px minmax(0,1fr)}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-brand{gap:8px;margin-inline:2px}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-messages{padding-inline:26px}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-composer{padding-inline:22px}}
+@media(max-width:700px){:is(#assistantPanel,.firefly-chat-dialog).ff-dialog{width:calc(100vw - 16px);height:calc(100dvh - 24px);border-radius:17px}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-layout{grid-template-columns:minmax(0,1fr)}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-sidebar{position:absolute;inset:0 auto 0 0;z-index:8;width:min(270px,84%);padding-top:20px;display:none;border-right:1px solid var(--ff-line);box-shadow:12px 0 30px #20274412}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog:is(.history-open,.v5-history-open) .ff-sidebar{display:flex}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-toolbar{min-height:54px;height:54px;padding:10px}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-history-toggle{display:grid}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-mobile-brand{display:flex;gap:8px;align-items:center;margin-left:5px}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-mobile-brand>img,:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-mobile-brand .assistant-portrait{width:28px;height:28px;border-radius:7px}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-mobile-brand h2,:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-mobile-brand .assistant-name{font:600 15px/1.4 var(--type)}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-mobile-brand p{display:none}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-messages{padding:16px 18px}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-composer{padding:12px 12px 16px}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-compose-box{min-height:120px;padding:13px 13px 10px;border-radius:16px}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog :is(#aiText,#firefly-chat-draft){font-size:16px;min-height:60px;height:60px!important}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-messages p{font-size:15px}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .assistant-portrait img{width:100%;height:100%}}
+@media(prefers-reduced-motion:reduce){:is(#assistantPanel,.firefly-chat-dialog).ff-dialog *{animation:none!important;transition:none!important}}
+
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-brand p{font:12px/1.6 var(--type);color:var(--ff-muted);margin:1px 0 0;white-space:nowrap}
+/* Resolve the incumbent personal assistant's ID-scoped layout rules. */
+#assistantPanel.ff-dialog #aiHistory.ff-messages{padding:8px clamp(28px,5vw,88px) 20px;border:0;margin:0}
+#assistantPanel.ff-dialog #assistantComposer.ff-composer{padding:14px clamp(22px,4.3vw,72px) 24px;border:0;margin:0;background:white}
+#assistantPanel.ff-dialog .ff-toolbar{border:0!important}
+#firefly-chat-dialog.ff-dialog .firefly-chat-turn[data-role="user"] .firefly-chat-bubble{display:block;max-width:90%;background:#f6f7f9;padding:11px 18px;border:0;border-radius:22px;color:#30343e}
+@media(max-width:1100px){#assistantPanel.ff-dialog #aiHistory.ff-messages{padding-inline:26px}#assistantPanel.ff-dialog #assistantComposer.ff-composer{padding-inline:22px}}
+@media(max-width:700px){#assistantPanel.ff-dialog #aiHistory.ff-messages{padding:16px 18px}#assistantPanel.ff-dialog #assistantComposer.ff-composer{padding:12px 12px 16px}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog :is(.ff-history-toggle,.ff-fullscreen,.ff-close){width:40px;height:40px}}
+
+@media(max-width:700px){#assistantPanel.ff-dialog .v5-ai-welcome{min-height:calc(100% - 130px)}}
+
+/* Measured in the supplied Figma: 1440px dialogue on a 1920px canvas, top inset 100px. */
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog{inset:auto 0 0;margin:0 auto;width:min(1440px,75vw);height:calc(100dvh - clamp(40px,10.416667dvh,100px));border-radius:20px 20px 0 0}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-layout{grid-template-columns:minmax(230px,19.444444%) minmax(0,1fr)}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-brand{gap:8px;margin-inline:2px}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog.ff-sidebar-collapsed .ff-layout{grid-template-columns:minmax(0,1fr)}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog.ff-expanded{inset:12px;margin:0;width:calc(100vw - 24px);height:calc(100dvh - 24px);border-radius:16px}
+@media(max-width:1000px){:is(#assistantPanel,.firefly-chat-dialog).ff-dialog{width:calc(100vw - 48px)}}
+@media(max-width:700px){:is(#assistantPanel,.firefly-chat-dialog).ff-dialog{width:calc(100vw - 16px);height:calc(100dvh - 24px);border-radius:17px 17px 0 0}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-layout{grid-template-columns:minmax(0,1fr)}}
+
+/* 2026-11-27 · standard composer controls, no blue focus frame. */
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-close{display:none!important}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-fullscreen{width:36px;height:36px;color:#252a34;margin-right:4px}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-fullscreen svg{width:23px;height:23px;stroke-width:2}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-compose-box,:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-compose-box:focus-within{border:1px solid #dddfe8;box-shadow:0 5px 18px #20274406}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-compose-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:36px}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-compose-footer .ff-tools-toggle{position:static;inset:auto;display:grid;place-items:center;width:32px;height:32px;min-height:32px;padding:5px;border:1px solid #e6e8ed;border-radius:9px;background:#fff;color:#30343e}
+.ff-compose-actions,.ff-home-actions{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-left:auto}
+.ff-model-button{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0;border:0;background:transparent;color:#454757;font:14px/1.5 var(--type);white-space:nowrap;box-shadow:none}
+.ff-model-button>svg{width:20px;height:20px;flex:none}.ff-model-button>svg:last-child{width:16px;height:16px}
+.ff-mic-button{display:grid;place-items:center;width:30px;height:32px;padding:3px;border:0;background:transparent;color:#454757;box-shadow:none}.ff-mic-button svg{height:23px;width:23px}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-model-button,:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-mic-button{background:transparent;border:0;border-radius:0;color:#454757}
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-submit:disabled{background:#3375ff;color:#fff}
+.ff-model-menu{position:absolute;right:56px;bottom:55px;z-index:9;min-width:180px;padding:6px;background:white;border:1px solid #e7e9ef;border-radius:12px;box-shadow:0 8px 25px #242d441a}.ff-model-menu>button{display:flex;align-items:center;gap:9px;width:100%;padding:10px;background:#f2f6ff;color:#445272;border:0;border-radius:8px;font-size:13px}.ff-model-menu svg{height:18px;width:18px}.ff-model-menu svg:last-child{margin-left:auto}
+#assistantPanel.ff-dialog #aiText:focus,#assistantPanel.ff-dialog #aiText:focus-visible,#firefly-chat-dialog.ff-dialog #firefly-chat-draft:focus,#firefly-chat-dialog.ff-dialog #firefly-chat-draft:focus-visible{outline:none!important;border:0!important;box-shadow:none!important}
+@media(max-width:700px){.ff-compose-actions,.ff-home-actions{gap:9px}.ff-model-button{font-size:12px;gap:5px}.ff-model-button>svg{width:17px;height:17px}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-model-button{font-size:12px}}
+
+:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-compose-footer .ff-tools-toggle{box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:0;line-height:1}:is(#assistantPanel,.firefly-chat-dialog).ff-dialog .ff-tools-toggle svg{width:20px;height:20px;display:block;margin:0!important;flex:none;transform:none}
+.ff-attachments{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 12px}.ff-attachment{display:inline-flex;align-items:center;gap:8px;max-width:240px;padding:7px 9px;background:#f6f7fa;border:1px solid #e8eaf0;border-radius:9px;font-size:12px;color:#454b5a}.ff-attachment>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ff-attachment .ff-attachment-remove{display:grid;place-items:center;flex:none;width:20px;height:20px;padding:0;border:0;background:transparent;color:#7b8290}.ff-attachment-remove svg{display:block;width:14px;height:14px;margin:0!important}
+
+/* Portal-only refinement. Keep the established 75% bottom sheet and shared behavior. */
+#firefly-chat-dialog.ff-dialog{--ff-line:#e8ecf0;--ff-muted:#858b98;box-shadow:0 28px 100px #15233830;border:1px solid #fff;border-bottom:0;border-radius:24px 24px 0 0}
+#firefly-chat-dialog.ff-dialog::backdrop{background:#1c26354f}
+#firefly-chat-dialog.ff-dialog .ff-sidebar{background:#f6f8fa;padding:24px 16px 20px;border-right:1px solid #e8ecf0}
+#firefly-chat-dialog.ff-dialog .ff-brand{margin:0 4px 30px;gap:10px}
+#firefly-chat-dialog.ff-dialog .ff-brand>img{width:38px;height:38px;border-radius:11px}
+#firefly-chat-dialog.ff-dialog .ff-brand h2{font-size:17px;letter-spacing:.02em;line-height:1.5}
+#firefly-chat-dialog.ff-dialog .ff-brand p{font-size:11px;color:#9299a4;line-height:1.6;margin-top:2px}
+#firefly-chat-dialog.ff-dialog .ff-sidebar-toggle{color:#9aa1ad}
+#firefly-chat-dialog.ff-dialog .ff-new{min-height:44px;padding:11px 14px;margin-bottom:24px;background:#fff;border:1px solid #e3e8ee;border-radius:11px;color:#3e4f69;font-weight:500;gap:10px}
+#firefly-chat-dialog.ff-dialog .ff-new>svg{color:#6582a7}
+#firefly-chat-dialog.ff-dialog .ff-new:hover{background:#eef3fb;border-color:#cddbed;color:#3263a5}
+#firefly-chat-dialog.ff-dialog .ff-section-label{padding:0 10px 12px;border:0;font-size:11px;font-weight:500;color:#969eab}
+#firefly-chat-dialog.ff-dialog .firefly-history-empty{font-size:12px;line-height:1.7;color:#a6adb7;padding:5px 10px}
+#firefly-chat-dialog.ff-dialog .ff-thread{background:transparent;min-height:42px;font-size:13px;border-radius:9px;padding:10px}
+#firefly-chat-dialog.ff-dialog .ff-thread:hover{background:#eaf0f6}
+#firefly-chat-dialog.ff-dialog .ff-thread[aria-current=true]{background:#e8effa;color:#416baf;font-weight:500}
+#firefly-chat-dialog.ff-dialog .ff-toolbar{height:58px;min-height:58px;padding:12px 20px;background:#fff}
+#firefly-chat-dialog.ff-dialog .ff-fullscreen{width:34px;height:34px;color:#929ba8;border-radius:9px}
+#firefly-chat-dialog.ff-dialog .ff-fullscreen:hover{background:#f0f3f7;color:#46566c}
+#firefly-chat-dialog.ff-dialog .ff-fullscreen svg{width:20px;height:20px;stroke-width:1.7}
+#firefly-chat-dialog.ff-dialog .ff-messages{padding:12px max(28px,calc((100% - 740px)/2)) 24px;scrollbar-color:#d9e0e8 transparent}
+#firefly-chat-dialog.ff-dialog .firefly-chat-welcome{min-height:100%;padding:0 16px 24px}
+#firefly-chat-dialog.ff-dialog .firefly-welcome-portrait{display:block;width:56px;height:56px;object-fit:contain;border-radius:16px;margin:0 0 22px;box-shadow:0 9px 24px #194b3520}
+#firefly-chat-dialog.ff-dialog .firefly-chat-welcome h3{font-size:25px;font-weight:500;line-height:1.6;letter-spacing:.01em;margin:0 0 10px;color:#303b46}
+#firefly-chat-dialog.ff-dialog .firefly-chat-welcome p{font-size:13px;line-height:1.9;color:#959daa;max-width:360px}
+#firefly-chat-dialog.ff-dialog .ff-composer{padding:16px max(28px,calc((100% - 740px)/2)) 26px;background:#fff}
+#firefly-chat-dialog.ff-dialog .ff-compose-box,#firefly-chat-dialog.ff-dialog .ff-compose-box:focus-within{min-height:126px;padding:17px 18px 13px;border:1px solid #e0e6ee;border-radius:18px;box-shadow:0 8px 32px #344d7210;background:#fff}
+#firefly-chat-dialog.ff-dialog .ff-compose-box:focus-within{border-color:#c8d5e5;box-shadow:0 8px 32px #344d7212}
+#firefly-chat-dialog.ff-dialog #firefly-chat-draft{min-height:58px;height:58px!important;line-height:1.8;font-size:14px;color:#344154;caret-color:#3375ff}
+#firefly-chat-dialog.ff-dialog #firefly-chat-draft::placeholder{color:#a4adba;font-weight:400}
+#firefly-chat-dialog.ff-dialog .ff-compose-footer .ff-tools-toggle{width:32px;height:32px;border:0;border-radius:8px;background:#f5f7fa;color:#7d8999}
+#firefly-chat-dialog.ff-dialog .ff-compose-footer .ff-tools-toggle:hover{background:#eaf0f8;color:#466c9d}
+#firefly-chat-dialog.ff-dialog .ff-compose-actions{gap:12px}
+#firefly-chat-dialog.ff-dialog .ff-model-button{font-size:12px;color:#7a8595;gap:6px}
+#firefly-chat-dialog.ff-dialog .ff-model-button>svg{width:17px;height:17px}
+#firefly-chat-dialog.ff-dialog .ff-model-button>svg:last-child{width:14px;height:14px}
+#firefly-chat-dialog.ff-dialog .ff-mic-button{color:#8a94a3}
+#firefly-chat-dialog.ff-dialog .ff-submit{width:36px;height:36px;min-height:36px;background:#3375ff;border-radius:50%;box-shadow:none}
+#firefly-chat-dialog.ff-dialog .ff-submit svg{width:19px;height:19px}
+#firefly-chat-dialog.ff-dialog .ff-submit:hover{background:#2467ec}
+#firefly-chat-dialog.ff-dialog .ff-submit:disabled{opacity:.55}
+#firefly-chat-dialog.ff-dialog .firefly-chat-turn[data-role=user] .firefly-chat-bubble{background:#f1f4f8!important;border-radius:16px!important;padding:11px 16px;color:#3d495a!important}
+#firefly-chat-dialog.ff-dialog .firefly-chat-bubble{font-size:14px;line-height:1.9;color:#394657}
+@media(max-width:700px){#firefly-chat-dialog.ff-dialog{border-radius:18px 18px 0 0}#firefly-chat-dialog.ff-dialog .ff-sidebar{padding:24px 14px 18px}#firefly-chat-dialog.ff-dialog .ff-toolbar{height:56px;min-height:56px;padding:9px 12px}#firefly-chat-dialog.ff-dialog .ff-messages{padding:14px 20px 20px}#firefly-chat-dialog.ff-dialog .ff-composer{padding:12px 14px 18px}#firefly-chat-dialog.ff-dialog .ff-compose-box{padding:14px;min-height:126px}#firefly-chat-dialog.ff-dialog #firefly-chat-draft{font-size:16px}#firefly-chat-dialog.ff-dialog .ff-model-button{font-size:12px}#firefly-chat-dialog.ff-dialog .firefly-chat-welcome h3{font-size:23px}#firefly-chat-dialog.ff-dialog .firefly-welcome-portrait{width:48px;height:48px;margin-bottom:18px}#firefly-chat-dialog.ff-dialog .ff-fullscreen,#firefly-chat-dialog.ff-dialog .ff-history-toggle{width:40px;height:40px}#firefly-chat-dialog.ff-dialog .ff-compose-footer .ff-tools-toggle,#firefly-chat-dialog.ff-dialog .ff-mic-button{width:40px;height:40px}#firefly-chat-dialog.ff-dialog .ff-submit{width:40px;height:40px}}
+/* 2026-12-02 approved centered portal dialogue. Does not affect student/teacher assistants. */
+#firefly-chat-dialog.ff-dialog{--ff-blue:#cd792f;--ff-text:#392f25;--ff-muted:#91816e;--ff-line:#ebdfcf;inset:0;margin:auto;width:min(1180px,calc(100vw - 72px));height:min(740px,calc(100dvh - 88px));max-height:none;max-width:none;border:1px solid #fff9ed;border-radius:24px;background:#fffdf9;box-shadow:0 32px 90px #3e2a1b30;transform:none!important}
+#firefly-chat-dialog.ff-dialog::backdrop{background:#392b204d;backdrop-filter:blur(3px)}
+#firefly-chat-dialog.ff-dialog .ff-layout{grid-template-columns:228px minmax(0,1fr)}
+#firefly-chat-dialog.ff-dialog .ff-sidebar{background:#f8f3ea;padding:26px 16px;border-color:#ebdfcf}
+#firefly-chat-dialog.ff-dialog .ff-brand{padding:0 8px;margin:0 0 29px;gap:10px}
+#firefly-chat-dialog.ff-dialog .ff-brand>img{width:39px;height:39px;border-radius:11px}
+#firefly-chat-dialog.ff-dialog .ff-brand h2{color:#392f25;font-size:17px}
+#firefly-chat-dialog.ff-dialog .ff-brand p{color:#9a896f;font-size:11px}
+#firefly-chat-dialog.ff-dialog .ff-sidebar-toggle{display:none}
+#firefly-chat-dialog.ff-dialog .ff-new{justify-content:center;min-height:43px;margin:0;border:1px solid #ecd4b1;border-radius:11px;background:#fff8e9;color:#9b5c20;font-size:13px;font-weight:500;padding:10px 12px}
+#firefly-chat-dialog.ff-dialog .ff-new:hover{background:#ffedcf}
+#firefly-chat-dialog.ff-dialog .ff-new>svg{color:inherit}
+#firefly-chat-dialog.ff-dialog .ff-history-group{display:flex;align-items:center;justify-content:space-between;flex-shrink:0;width:100%;padding:9px 11px;margin:24px 0 5px;border:0;background:transparent;color:#a18d73;font-size:11px;text-align:left;border-radius:7px}
+#firefly-chat-dialog.ff-dialog .ff-history-group:hover{background:#efe7db;color:#856b4b}
+#firefly-chat-dialog.ff-dialog .ff-history-group svg{width:15px;height:15px}
+#firefly-chat-dialog.ff-dialog .ff-history-group[aria-expanded=false] svg{transform:rotate(-90deg)}
+#firefly-chat-dialog.ff-dialog .ff-thread-list[hidden]{display:none!important}
+#firefly-chat-dialog.ff-dialog :is(.ff-thread,.ff-sample-thread){display:block;width:100%;padding:10px 12px;background:transparent;border:0;text-align:left;border-radius:8px;font-size:12px;line-height:1.6;color:#746451;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:0}
+#firefly-chat-dialog.ff-dialog :is(.ff-thread,.ff-sample-thread):hover{background:#efe6d7}
+#firefly-chat-dialog.ff-dialog .ff-thread[aria-current=true]{background:#efe1cb;color:#9a601f}
+#firefly-chat-dialog.ff-dialog .ff-thread-icon{display:none}
+#firefly-chat-dialog.ff-dialog .ff-main{background:#fffdf9}
+#firefly-chat-dialog.ff-dialog .ff-toolbar{height:59px;min-height:59px;padding:12px 20px;gap:6px;background:transparent}
+#firefly-chat-dialog.ff-dialog :is(.ff-fullscreen,.ff-close){display:grid;width:32px;height:32px;padding:7px;color:#a08d75;border-radius:8px}
+#firefly-chat-dialog.ff-dialog :is(.ff-fullscreen,.ff-close):hover{background:#f3e9da;color:#835a28}
+#firefly-chat-dialog.ff-dialog .ff-messages{background:transparent;padding:0 36px 20px;scrollbar-color:#decdb6 transparent}
+#firefly-chat-dialog.ff-dialog .firefly-chat-welcome{min-height:100%;width:min(720px,100%);margin:auto;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#firefly-chat-dialog.ff-dialog .firefly-welcome-portrait{width:64px;height:64px;margin:0 auto 20px;border-radius:17px;box-shadow:0 10px 24px #526b3315}
+#firefly-chat-dialog.ff-dialog .firefly-chat-welcome h3{font:600 34px/1.5 var(--type);letter-spacing:.01em;color:#3c3024;margin:0}
+#firefly-chat-dialog.ff-dialog .firefly-chat-welcome>p{font-size:14px;line-height:1.9;max-width:none;color:#927a60;margin:10px 0 0}
+#firefly-chat-dialog.ff-dialog .ff-recommendations{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;margin-top:30px;text-align:left}
+#firefly-chat-dialog.ff-dialog .ff-recommend-question{display:flex;align-items:center;justify-content:space-between;gap:13px;min-height:66px;padding:14px 16px;border:0;border-radius:10px;background:#f6f1e9;color:#75614c;font-size:12px;line-height:1.8;text-align:left}
+#firefly-chat-dialog.ff-dialog .ff-recommend-question>span{flex:1}
+#firefly-chat-dialog.ff-dialog .ff-recommend-question>svg{color:#aa8c66;opacity:.65}
+#firefly-chat-dialog.ff-dialog .ff-recommend-question:hover{background:#f0e6d7}
+#firefly-chat-dialog.ff-dialog .ff-recommend-question:hover>svg{opacity:1;transform:translateX(3px)}
+#firefly-chat-dialog.ff-dialog .ff-composer{padding:0 max(28px,calc((100% - 752px)/2)) 28px;background:transparent}
+#firefly-chat-dialog.ff-dialog .ff-compose-box,#firefly-chat-dialog.ff-dialog .ff-compose-box:focus-within{min-height:126px;padding:16px 18px 12px;border:1px solid #e8d5b8;border-radius:17px;background:#fff;box-shadow:0 8px 24px #a67c350c}
+#firefly-chat-dialog.ff-dialog .ff-compose-box:focus-within{border-color:#d6a96d}
+#firefly-chat-dialog.ff-dialog #firefly-chat-draft{min-height:64px;height:64px!important;color:#4c3e2f;font-size:13px;line-height:1.8;caret-color:#d47a24}
+#firefly-chat-dialog.ff-dialog #firefly-chat-draft::placeholder{color:#b09b83}
+#firefly-chat-dialog.ff-dialog :is(.ff-tools-toggle,.ff-mic-button,.ff-model-button){color:#9d896f;background:transparent;font-size:11px}
+#firefly-chat-dialog.ff-dialog .ff-submit{background:#f8821c;color:#fff;width:34px;height:34px;min-height:34px}
+#firefly-chat-dialog.ff-dialog .ff-submit:hover{background:#e66c0a}
+#firefly-chat-dialog.ff-dialog .firefly-chat-turn[data-role=user] .firefly-chat-bubble{background:#f5eee3!important;color:#594632!important}
+#firefly-chat-dialog.ff-dialog .firefly-chat-bubble{color:#594b3b}
+#firefly-chat-dialog.ff-dialog.ff-expanded{inset:0;margin:auto;width:calc(100vw - 32px);height:calc(100dvh - 32px);border-radius:24px}
+@media(max-width:800px){#firefly-chat-dialog.ff-dialog{width:calc(100vw - 28px);height:calc(100dvh - 40px)}#firefly-chat-dialog.ff-dialog .ff-layout{grid-template-columns:180px minmax(0,1fr)}#firefly-chat-dialog.ff-dialog .ff-sidebar{padding:22px 10px}#firefly-chat-dialog.ff-dialog .ff-messages{padding:0 20px 18px}#firefly-chat-dialog.ff-dialog .firefly-welcome-portrait{width:54px;height:54px;margin-bottom:16px}#firefly-chat-dialog.ff-dialog .firefly-chat-welcome h3{font-size:29px}#firefly-chat-dialog.ff-dialog .firefly-chat-welcome>p{font-size:12px}#firefly-chat-dialog.ff-dialog .ff-recommendations{grid-template-columns:1fr;gap:9px;margin-top:24px}#firefly-chat-dialog.ff-dialog .ff-recommend-question{min-height:58px;padding:12px 15px}#firefly-chat-dialog.ff-dialog .ff-composer{padding:0 16px 18px}}
+@media(max-width:700px){#firefly-chat-dialog.ff-dialog .ff-layout{grid-template-columns:minmax(0,1fr)}#firefly-chat-dialog.ff-dialog .ff-toolbar{height:45px;min-height:45px;padding:7px 12px}#firefly-chat-dialog.ff-dialog .ff-sidebar{display:none}#firefly-chat-dialog.ff-dialog.history-open .ff-sidebar{display:flex}#firefly-chat-dialog.ff-dialog .firefly-chat-welcome h3{font-size:27px}#firefly-chat-dialog.ff-dialog #firefly-chat-draft{font-size:16px}}
+/* The former bottom-sheet adapter hid this control with !important. */
+#firefly-chat-dialog.ff-dialog .ff-close{display:grid!important}

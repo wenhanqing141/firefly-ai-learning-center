@@ -1,3 +1,13 @@
 .work/
 .DS_Store
 __pycache__/
+
+# Local exports and generated deployment files (rebuild with python3 build.py).
+/dist/
+/generated_images/
+/*.zip
+/萤火虫·AI 学习支持中心 4.0 · 丁香紫.html
+/预览/*.html
+/预览/fonts.css
+/预览/*.mp4
+/预览/高清原片/

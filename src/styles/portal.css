@@ -1,0 +1,280 @@
+/* The banner and module names share ExtraBold. */
+@font-face {
+  font-family: "Alibaba PuHuiTi 3.0 ExtraBold";
+  font-weight: 800;
+  font-display: swap;
+  src: local("AlibabaPuHuiTi_3_95_ExtraBold"), local("Alibaba PuHuiTi 3 95 ExtraBold"),
+       url("{{asset:fonts/AlibabaPuHuiTi-3-95-ExtraBold.woff2}}") format("woff2");
+}
+/* Main grid, navigation and question composer */
+:root {
+  --nav-h:72px;
+  scroll-padding-top:calc(var(--nav-h) + 14px);
+  background:var(--bg);
+  scroll-behavior:smooth;
+}
+html[data-teacher-loading] body,html[data-share-app-loading] body{visibility:hidden}
+html:is([data-teacher-loading],[data-share-app-loading])::after{content:"正在打开学习空间…";position:fixed;inset:0;display:grid;place-items:center;color:var(--accent);font:500 16px var(--type)}
+[hidden]{display:none!important}
+body.lilac-root{--ink:var(--deep);--muted:var(--soft);--paper:var(--surface);--panel:var(--accent-subtle);--orange:var(--accent);letter-spacing:.005em}
+:where(a,button,input,textarea){-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+button:disabled{cursor:default}
+body :focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
+/* Remix Icon line and fill variants both use filled SVG paths. */
+.ri{flex:none;vertical-align:-.125em;pointer-events:none}
+.ri>path{fill:currentColor;stroke:none}
+.mobile-menu .ri,.space-choice-icon .ri,.space-choice-close .ri{width:18px;height:18px}
+/* Portal actions keep the same icon size at every breakpoint. */
+:is(.story-links,.tm-arrow,.page-ctrl) .ri,
+:is(.portal-action,.pill,.square-link,.plaza-back,.square-manage,
+    .ff-recommend-question,.ff-new,.upload-change-cover,.portal-auth.ff-signed-out)>.ri,
+.space-choices>*>.ri{width:20px;height:20px}
+/* The navigation login, send button and filter tabs retain their own sizing. */
+:is(.pill:not(.tint),.primary,.preview-enter,.quiz-next,.upload-confirm){
+  height:48px
+}
+/* Solid actions change only their background, with no transition in either direction. */
+:is(.pill:not(.tint),.portal-auth.ff-signed-out,.send-question,#ffLogin .ff-submit,
+    .primary,.preview-enter,.quiz-next,.upload-confirm){
+  transition:none;
+  @media (hover:hover){
+    &:not(:disabled,[aria-disabled=true]):hover{background-color:var(--accent)}
+  }
+}
+.skip-link{position:fixed;z-index:200;top:5px;left:7px;transform:translateY(-160%);background:white;border-radius:12px;padding:10px}
+.skip-link:focus{transform:none}
+.topnav{
+  position:sticky;top:0;height:var(--nav-h);z-index:60;display:flex;align-items:center;
+  gap:clamp(26px,4.1vw,72px);padding:0 var(--portal-gutter);background:var(--bg);transition:box-shadow .3s
+}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  @media not (prefers-reduced-transparency:reduce){
+    .topnav{
+      background:color-mix(in srgb, var(--bg) 75%, transparent);
+      -webkit-backdrop-filter:blur(20px);
+      backdrop-filter:blur(20px)
+    }
+  }
+}
+.topnav.raised{box-shadow:0 1px 0 color-mix(in srgb, var(--deep) 5%, transparent),0 6px 28px color-mix(in srgb, var(--deep) 2%, transparent)}
+.logo,.brand-lock,.nav-links,.portal-auth,.plaza-back{display:flex;align-items:center;white-space:nowrap}
+.logo{gap:11px;letter-spacing:.01em}
+.brand-firefly,.brand-firefly img{display:block;width:clamp(32px,2.55vw,42px);height:auto}
+.brand-lock{gap:.33em;font-size:clamp(17px,1.38vw,22px);line-height:1.4;font-weight:600}
+.brand-lock strong{font-size:1.13em;font-weight:650}
+.lock-dot{font-weight:700}
+.nav-links{flex:1;justify-content:center;gap:clamp(22px,3vw,52px);height:100%}
+.nav-links a{position:relative;display:flex;align-items:center;height:100%;font-size:clamp(14px,1.075vw,17px);font-weight:500;color:var(--deep)}
+.nav-links a::after{content:"";position:absolute;left:50%;margin-left:-2.5px;top:calc(50% + 16px);width:5px;height:5px;background:currentColor;border-radius:50%;transform:scale(0);transition:transform .27s}
+.nav-links a[aria-current],.nav-links a:hover{color:var(--accent)}
+.nav-links a[aria-current]{font-weight:650}
+.nav-links a[aria-current]::after{transform:scale(1)}
+.topnav .portal-auth{margin-left:auto;flex:none;font-weight:500;gap:9px}
+.portal-auth.ff-signed-out{justify-content:center;height:40px;min-width:94px;font-size:15px;background:var(--deep);color:white;border-radius:30px;padding:0 21px}
+.account-name{font-weight:inherit}
+.ff-user span{font-size:14px;background:var(--accent-hover);color:var(--accent-ink)}
+.ff-user.ff-student span{background:#e0f7f4;color:#206f64}
+.mobile-menu{display:none}
+.home-screen{position:relative;display:grid;gap:var(--g);scroll-margin-top:0}
+.banner{
+  --banner-height:clamp(344px,min(51svh,35vw),618px);
+  position:relative;isolation:isolate;container-type:inline-size;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:0 0 clamp(12px,2.5svh,34px);gap:clamp(18px,3.25svh,36px);
+  min-height:var(--banner-height);border-radius:clamp(23px,2.12vw,36px)
+}
+.sky{
+  position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;
+  background:var(--banner-sky)
+}
+.sky>video{position:absolute;left:0;bottom:0;width:100%;height:auto}
+@media(min-width:1150px){
+  .banner{min-height:max(var(--banner-height),min(23.6vw,440px))}
+}
+.hero-title{max-width:100%;text-align:center;animation:arrive .65s cubic-bezier(.2,.7,.2,1) both}
+.kicker{display:flex;align-items:center;justify-content:center;gap:15px;color:var(--kicker-text);font:600 clamp(11px,.865vw,15px)/1.4 var(--type);letter-spacing:.18em}
+.kicker svg{width:1em;height:1em}
+.hero-title>.kicker{color:var(--faint)}
+.hero-title h1,.portal-module-name{font-family:"Alibaba PuHuiTi 3.0 ExtraBold",var(--type);font-weight:800;letter-spacing:.03em;line-height:1.25;color:var(--deep)}
+.hero-title h1{margin-top:clamp(10px,1.8svh,22px);font-size:48px;word-spacing:.19em}
+.hero-title h1 span{display:inline-block;white-space:nowrap}
+.hero-title em{font-style:normal;--title-gradient:var(--title-banner)}
+.portal-section .title-accent{color:var(--accent);white-space:nowrap}
+@media screen and (forced-colors:none){
+  @supports (background-clip:text) or (-webkit-background-clip:text){
+    .hero-title em,.portal-section .title-accent{
+      background-image:var(--title-gradient);
+      -webkit-background-clip:text;background-clip:text;color:transparent
+    }
+  }
+}
+.ai-chat-container{
+  position:relative;width:clamp(495px,46.2vw,855px);padding:5px;
+  border-radius:clamp(21px,1.65vw,28px);background:var(--surface);
+  box-shadow:0 16px 40px color-mix(in srgb, var(--accent-ink) 10%, transparent),
+             0 3px 8px color-mix(in srgb, var(--accent-ink) 4%, transparent);
+  animation:arrive .75s .06s both
+}
+@keyframes arrive{from{opacity:.25;transform:translateY(9px)}to{opacity:1;transform:none}}
+.ai-chat-container>label{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
+.chat-input-wrapper{position:relative;display:flex;flex-direction:column;gap:8px;padding:16px;font-size:16px;border-radius:calc(clamp(21px,1.65vw,28px) - 4px)}
+#firefly-question{display:block;color:var(--text);width:100%;height:calc(clamp(76px,9svh,100px) + 32px);resize:none;border:none;outline:none;line-height:1.54;padding:0;background:none}
+#firefly-question::placeholder{color:var(--faint);word-break:keep-all}
+.hero-compose-footer,.hero-compose-tools,.hero-compose-tools button,.send-question{display:flex;align-items:center;gap:9px}
+.hero-compose-footer{justify-content:space-between}
+.hero-compose-tools button{justify-content:center;gap:6px;border:1px solid var(--line);border-radius:30px;white-space:nowrap;height:clamp(33px,2.54vw,40px);color:var(--soft);background:white;font-weight:450}
+.hero-tool-icon{aspect-ratio:1;padding:0}
+.hero-compose-tools .hero-tool-pill{color:var(--deep)}
+.hero-tool-pill{padding:0 .91em}
+.hero-compose-tools .ri,.chat-input-wrapper .ff-model-menu .ri{height:20px;width:20px}
+.hero-compose-tools .hero-tool-icon svg{width:19px;height:19px}
+.hero-compose-tools button:disabled{opacity:.53}
+.hero-compose-tools button:enabled:is(:hover,[aria-expanded=true],[aria-pressed=true]){color:var(--accent);background:var(--lilac);border-color:var(--accent-border)}
+.send-question{flex:none;width:40px;height:40px;justify-content:center;background:var(--deep);border-radius:50%;color:#fff}
+.send-question .ri{width:20px;height:20px}
+.chat-input-wrapper .ff-model-menu{right:auto;left:clamp(8px,15vw,264px);bottom:64px}
+.chat-input-wrapper .ff-model-menu button{font-size:inherit}
+.hero-attachments{position:relative;min-width:0}
+.hero-attachment-list{
+  display:flex;gap:8px;align-items:center;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding-inline:32px
+}
+.hero-attachment-list::-webkit-scrollbar{display:none}
+.hero-attachment{
+  position:relative;flex:none;display:flex;align-items:center;gap:8px;
+  height:54px;width:min(200px,80%);padding:8px 12px;border-radius:12px;
+  background:var(--bg);color:var(--deep)
+}
+.hero-attachment.is-image{width:54px;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:10px}
+.hero-attachment img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-attachment>.ri{width:22px;height:22px;color:var(--accent)}
+.hero-file-copy{min-width:0;display:grid;gap:3px;text-align:left}
+.hero-file-name,.hero-file-meta{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hero-file-name{font-size:14px;line-height:1.4}
+.hero-file-meta{font-size:11px;line-height:1.35;color:var(--faint)}
+.hero-attachment-remove,.hero-attachment-edge button{
+  display:grid;place-items:center;padding:0;background:var(--surface);
+  border:1px solid var(--line);color:var(--soft)
+}
+.hero-attachment-remove{
+  position:absolute;right:2px;top:2px;width:22px;height:22px;border-radius:50%;opacity:0
+}
+.hero-attachment-remove .ri{width:14px;height:14px}
+.hero-attachment:is(:hover,:focus-within) .hero-attachment-remove{opacity:1}
+.hero-attachment-edge{
+  position:absolute;inset-block:0;width:64px;max-width:26%;display:flex;align-items:center;
+  pointer-events:none;background:linear-gradient(var(--fade-direction),transparent,var(--surface) 80%)
+}
+.hero-attachment-edge.previous{--fade-direction:to left;left:0;justify-content:flex-start}
+.hero-attachment-edge.next{--fade-direction:to right;right:0;justify-content:flex-end}
+.hero-attachment-edge button{pointer-events:auto;width:26px;height:26px;border-radius:9px}
+.hero-attachment-edge button .ri{width:20px;height:20px}
+.hero-attachment-edge button:hover,.hero-attachment-remove:hover{color:var(--accent)}
+.hero-attachments button:focus-visible{outline-offset:-2px}
+@media(hover:none){
+  .hero-attachment-remove{opacity:1;width:24px;height:24px}
+  .hero-attachment:not(.is-image){padding-right:26px}
+  .hero-attachment-edge button{width:32px;height:32px}
+}
+@media (min-width:741px){
+  .chat-input-wrapper:has(.hero-attachments:not([hidden])) #firefly-question{height:66px}
+}
+@media (min-width:961px){
+  .chat-input-wrapper:has(.hero-attachments:not([hidden])) #firefly-question{height:82px}
+}
+@media (min-width:1150px) and (max-width:1279px){.topnav{gap:22px}.nav-links{gap:2.3vw}}
+@media (max-width:1149px){
+  .topnav{gap:17px}
+  .mobile-menu{display:grid;place-items:center;width:38px;height:42px;border-radius:8px}
+  .mobile-menu svg{width:24px;height:24px}
+  .nav-links{display:none;position:absolute;top:100%;left:var(--portal-gutter);right:var(--portal-gutter);height:auto;padding:12px;border-radius:18px;background:#fff;box-shadow:0 10px 40px color-mix(in srgb, var(--deep) 13%, transparent)}
+  .nav-open .nav-links{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .nav-links a{height:44px;justify-content:center;border-radius:10px}
+  .nav-links a[aria-current]{background:var(--lilac)}
+  .nav-links a::after{display:none}
+  .ai-chat-container{width:53vw}
+  .banner{gap:20px}
+}
+@media (min-width:741px) and (max-width:960px){
+  .ai-chat-container{width:max(436px,57vw)}
+  .banner{--banner-height:344px;padding-bottom:14px}
+  #firefly-question{height:92px}
+  .hero-compose-tools,.hero-compose-footer{gap:6px}
+  .hero-compose-tools button{gap:4px}
+  .hero-tool-pill{padding:0 7px}
+}
+@media (min-width:741px) and (max-height:745px){
+  .banner{--banner-height:clamp(308px,49svh,366px);gap:20px;padding-bottom:14px}
+  .chat-input-wrapper{gap:6px}
+  .hero-title h1{margin-top:9px}
+}
+@media(max-width:740px){
+  .topnav{gap:8px}
+  .brand-lock{font-size:clamp(12px,3.38vw,16px);gap:.25em}
+  .brand-lock strong{font-size:1.21em}
+  .logo{gap:7px}
+  .brand-firefly,.brand-firefly img{width:28px}
+  .portal-auth.ff-signed-out{font-size:13px;min-width:0;height:34px;padding:0 16px}
+  .portal-auth.ff-signed-out .ri{display:none}
+  .portal-auth.ff-user{gap:1px}
+  .portal-auth .account-name{display:none}
+  .mobile-menu{width:30px}
+  .nav-open .nav-links{grid-template-columns:repeat(2,1fr)}
+  /* Keep the original space below the composer. Only the sky extends behind it. */
+  .banner{min-height:0;border-radius:21px;justify-content:flex-start;gap:clamp(16px,4.8vw,26px);padding:clamp(25px,7.9vw,42px) 0 25.7%}
+  .kicker{font-size:clamp(9px,2.4vw,12px);gap:9px;letter-spacing:.15em}
+  .hero-title h1{font-size:clamp(28px,8.45vw,42px);line-height:1.38;margin-top:12px}
+  .hero-title h1 span{display:block}
+  .ai-chat-container{width:calc(100% - 28px);max-width:478px;padding:4px;border-radius:19px}
+  .chat-input-wrapper{border-radius:16px}
+  #firefly-question{height:88px}
+  .hero-compose-tools,.hero-compose-footer{gap:5px}
+  .hero-compose-tools button{gap:3px}
+  .hero-tool-pill{padding:0 8px}
+  .hero-compose-tools .hero-tool-icon svg{width:16px;height:16px}
+  .chat-input-wrapper .ff-model-menu{left:auto;right:16px}
+}
+@media (max-width:489px){
+  .hero-compose-footer{flex-wrap:wrap;justify-content:flex-start;gap:8px 6px}
+  .hero-compose-tools{display:contents}
+  .hero-tool-pill{order:-1;flex:1 0 40%}
+  .hero-model{flex-basis:52%}
+  .send-question{margin-left:auto}
+  .chat-input-wrapper .ff-model-menu{bottom:105px}
+}
+@media (max-width:375px){
+  .topnav{gap:4px}.brand-lock{font-size:11.7px}
+  .hero-title h1{font-size:29px}
+  .hero-compose-tools button{gap:2px}
+}
+@media(max-width:357px){
+  .hero-tool-pill{padding:0 4px}
+  .hero-model svg:first-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+/* 先淡入，再轻轻停稳。独立的 translate 保留卡片原有的悬停效果。 */
+@keyframes portal-reveal{
+  from{opacity:0;translate:0 var(--reveal-lift,clamp(10px,1.12vw,18px))}
+  78%{opacity:1}
+  to{translate:none}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  [data-reveal="pending"]{opacity:0}
+  [data-reveal="enter"]{animation:portal-reveal 1.16s cubic-bezier(.27,.12,.21,1) backwards}
+  .portal-module-name[data-reveal="enter"]{--reveal-lift:clamp(8px,.8vw,12px);animation-duration:1.04s}
+  :is(.module-tabs,.feature-media)[data-reveal="enter"]{animation-delay:80ms}
+  .feature-media[data-reveal="enter"]{animation-duration:1.24s}
+  @media (min-width:741px){
+    :where(.story,.resource-card)[data-reveal="enter"]:nth-child(3n+2){animation-delay:90ms}
+    :where(.story,.resource-card)[data-reveal="enter"]:nth-child(3n+3){animation-delay:180ms}
+  }
+  @media (max-width:740px){
+    .resource-card[data-reveal="enter"]:nth-child(even){animation-delay:75ms}
+  }
+  @media (min-width:741px) and (max-width:960px){
+    .square-page .resource-card[data-reveal="enter"]{animation-delay:0s}
+    .square-page .resource-card[data-reveal="enter"]:nth-child(even){animation-delay:75ms}
+  }
+}

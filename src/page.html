@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>萤火虫 · AI学习支持中心</title>
+<meta name="description" content="萤火虫 AI 学习支持中心，为师生提供教学任务、个性化学习、AI 应用创作、课堂、教研与评价。">
+<meta name="theme-color" content="#f4f5f9">
+<link rel="icon" href="{{asset:brand/firefly.png}}">
+<script><!--BOOT--></script>
+<style id="portal-fonts"><!--FONTS--></style>
+<style><!--STYLE--></style>
+</head>
+<body class="lilac-root">
+<script>if(new URLSearchParams(location.search).get('page')==='app-square')document.body.classList.add('square-page');</script>
+<!-- UI icons by Remix Icon 4.9.0 (https://remixicon.com) -->
+{{part:header}}
+<div id="hero" class="home-screen shell">
+  <section class="banner" aria-labelledby="headline">
+    <div class="sky" aria-hidden="true">
+      <video autoplay muted loop playsinline disablepictureinpicture width="1992" height="512"
+             poster="{{asset:art/learning-book-cap.png}}" src="{{asset:movies/learning-book-cap.mp4}}"></video>
+    </div>
+    <div class="hero-title">
+      <div class="kicker" lang="en">{{icon:shining-fill}}AI LEARNING CENTER{{icon:shining-fill}}</div>
+      <h1 id="headline"><span>让教学有创意</span> <span>让学习<em>有方向</em></span></h1>
+    </div>
+    {{part:input}}
+  </section>
+  {{part:stories}}
+</div>
+<main id="portal-content" class="shell">
+  {{part:gallery}}
+  {{part:modules}}
+</main>
+{{part:dialogs}}
+<!--PACKAGES-->
+<script><!--BUNDLES--></script>
+<!--PORTAL-->
+</body>
+{{part:template-licenses}}
+</html>

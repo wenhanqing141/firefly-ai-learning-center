@@ -1,0 +1,41 @@
+<form class="ai-chat-container" aria-label="萤火虫">
+<label for="firefly-question">
+{{icon:sparkling-line}}
+<span>萤火虫</span>
+</label>
+<div class="chat-input-wrapper ff-compose-box">
+<div class="hero-attachments" hidden>
+  <div class="hero-attachment-list" role="list" aria-label="已添加的附件"></div>
+  <div class="hero-attachment-edge previous" hidden>
+    <button type="button" aria-label="向左查看附件">{{icon:arrow-left-s-line}}</button>
+  </div>
+  <div class="hero-attachment-edge next" hidden>
+    <button type="button" aria-label="向右查看附件">{{icon:arrow-right-s-line}}</button>
+  </div>
+</div>
+<textarea id="firefly-question" name="question" rows="3" aria-label="输入教学目标或学习困惑" placeholder="输入教学目标或学习困惑，即刻获得启发…" autocomplete="off" maxlength="1000">
+</textarea>
+<div class="hero-compose-footer">
+<div class="hero-compose-tools">
+<button class="hero-add hero-tool-icon" type="button" aria-label="添加附件" title="添加附件">
+{{icon:add-line}}
+</button>
+<button class="hero-skill hero-tool-icon" type="button" aria-label="技能" title="技能暂未开放" disabled>
+{{icon:magic-line}}
+</button>
+<button class="hero-thinking hero-tool-pill" type="button" aria-pressed="false">
+{{icon:lightbulb-line}}
+<span>深度思考</span>
+</button>
+<button class="hero-model hero-tool-pill" type="button" aria-label="选择模型" aria-expanded="false">
+{{icon:cpu-line}}
+<span>汇雅大模型</span>
+{{icon:arrow-down-s-line}}
+</button>
+</div>
+<button class="send-question" type="submit" aria-label="开启对话">
+{{icon:send-plane-fill}}
+</button>
+</div>
+</div>
+</form>

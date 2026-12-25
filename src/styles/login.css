@@ -1,0 +1,47 @@
+body:has(#ffLogin[open]){overflow:hidden}
+
+#ffLogin{--ink:#382b20;position:fixed;inset:0;margin:auto;padding:0;border:none;border-radius:21px;width:min(378px,92vw);max-height:94dvh;background:linear-gradient(155deg,#fff4df,white 35%);color:var(--ink);box-shadow:0 24px 80px #37230c38;overflow:auto;font-family:var(--type)}
+#ffLogin::backdrop{background:#34271b44;backdrop-filter:blur(4px)}
+#ffLogin:not([open]),#ffLogin [hidden]{display:none!important}
+#ffLogin *{box-sizing:border-box}
+#ffLogin button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;padding:0}
+#ffLogin form{padding:28px 30px 32px;text-align:left}
+#ffLogin .ff-title{display:flex;align-items:center;gap:10px}
+#ffLogin .ff-brand *{display:block;width:30px;height:30px}
+#ffLogin h1{font-size:22px;font-weight:600;margin:0}
+#ffLogin .ff-back{margin-left:auto;width:30px;height:30px;color:#856e56;font:24px/1 var(--type);border-radius:50%}
+#ffLogin .ff-back:hover{background:#fff0dd}
+#ffLogin label{display:block;font-size:15px;margin:18px 0 7px;font-weight:500}
+#ffLogin .ff-picker{position:relative}
+#ffLogin #ffAccount,#ffLogin .ff-password{display:flex;align-items:center;gap:12px;border:1px solid #e6ddd3;background:#fff;border-radius:11px;height:44px;width:100%;padding:0 15px;font-size:15px;color:#9f958b}
+#ffLogin svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none;color:#907b66}
+#ffLogin #ffAccount svg:last-child{margin-left:auto;width:16px}
+#ffLogin #ffAccount.chosen,#ffLogin input{color:var(--ink)}
+#ffLogin #ffAccount[aria-expanded=true],#ffLogin #ffAccount:hover,#ffLogin .ff-password:focus-within{border-color:#f09745;box-shadow:0 0 0 3px #fff1df}
+#ffLogin #ffAccount[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+#ffLogin input{min-width:0;flex:1;border:0;outline:none;background:none;font:inherit;letter-spacing:.14em;padding:0}
+#ffLogin input::placeholder{color:#9f958b;letter-spacing:normal}
+#ffLogin #ffList{position:absolute;top:calc(100% + 6px);width:100%;border-radius:13px;background:white;box-shadow:0 12px 30px #4c2f101a;border:1px solid #efe4d9;padding:6px;z-index:1}
+#ffLogin #ffList button{display:flex;align-items:center;gap:12px;padding:0 10px;height:46px;border-radius:8px;width:100%;font-size:15px}
+#ffLogin #ffList span{font-size:14px;color:#86705f;margin-left:auto}
+#ffLogin #ffList button:is(:hover,:focus,[aria-selected=true]){background:#fff4e4;outline:none;color:#ad4e00}
+#ffLogin .ff-submit{display:block;width:100%;height:44px;border-radius:12px;margin-top:26px;font-size:17px;font-weight:600;background:linear-gradient(105deg,#ff8d0b,#eb6300);color:white;box-shadow:0 8px 18px #e77a0026}
+#ffLogin .ff-submit:disabled{opacity:.6;cursor:default;box-shadow:none}
+
+nav[aria-label] button.portal-auth.ff-user{display:flex;align-items:center;gap:8px;width:auto;height:40px;background:none;color:#443321;font-size:15px;white-space:nowrap;box-shadow:none;border:0;border-radius:20px}
+.ff-user span{display:grid;place-items:center;background:linear-gradient(135deg,#ffeac2,#f8bf78);color:#7d4011;width:34px;height:34px;border-radius:50%;font-weight:600}
+.ff-user svg,#ffMenu svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ff-user svg{width:15px}
+.ff-user[aria-expanded=true] svg{transform:rotate(180deg)}
+#ffMenu{position:fixed;z-index:99999;background:white;border:1px solid #efe5d9;box-shadow:0 8px 30px #582c001a;border-radius:14px;width:162px;padding:6px}
+#ffMenu button{display:flex;align-items:center;width:100%;border:none;border-radius:9px;padding:0 14px;gap:12px;height:42px;font:15px var(--type);background:none;color:#49392c;cursor:pointer}
+#ffMenu button:is(:hover,:focus-visible,.active){color:#bc5300;background:#fff3e2;outline:none}
+#ffMenu button:nth-child(3){border-top:1px solid #f4eee7}
+#ffMenu svg:nth-child(2){margin-left:auto}
+@media(max-width:430px){
+ nav[aria-label="主导航"]:has(.ff-user){gap:4px}
+ nav[aria-label] button.portal-auth.ff-user{gap:4px;font-size:14px}
+ nav[aria-label] .ff-user span{width:28px;height:28px}
+ nav[aria-label="主导航"]:has(.ff-user) .logo{font-size:clamp(9px,3vw,12px);gap:4px}
+ nav[aria-label="主导航"]:has(.ff-user) .logo strong{font-size:clamp(14px,4.6vw,18px)}
+}

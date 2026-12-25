@@ -1,0 +1,103 @@
+<dialog id="portal-entry-dialog" class="portal-dialog" aria-labelledby="entry-title">
+<button class="dialog-close" type="button" data-close aria-label="关闭窗口">关闭</button>
+<h2 id="entry-title">登录</h2>
+<p class="dialog-description">
+</p>
+<blockquote hidden>
+</blockquote>
+<div class="dialog-actions">
+<button type="button" class="primary" data-close>返回门户</button>
+</div>
+</dialog>
+<dialog id="space-choice-dialog" class="space-choice-dialog" aria-labelledby="space-choice-title">
+<button class="space-choice-close" type="button" aria-label="关闭选择窗口">
+{{icon:close-line}}
+</button>
+<h2 id="space-choice-title">选择个人空间</h2>
+<div class="space-choices">
+<button type="button" data-space="student">
+<span class="space-choice-icon">
+{{icon:graduation-cap-line}}
+</span>
+<strong>学生·个人空间</strong>
+{{icon:arrow-right-line}}
+</button>
+<a data-space="teacher" href="教师空间.html?bundle=space#space" target="_blank" rel="noopener">
+<span class="space-choice-icon">
+{{icon:presentation-line}}
+</span>
+<strong>教师·个人空间</strong>
+{{icon:arrow-right-line}}
+</a>
+</div>
+</dialog>
+<dialog class="resource-preview-dialog preview" aria-labelledby="resource-preview-title">
+<header>
+<h2 id="resource-preview-title">资源预览</h2>
+<button type="button" class="resource-preview-close" aria-label="关闭资源预览">关闭</button>
+</header>
+<div class="resource-preview-body">
+</div>
+<footer>
+<button class="preview-enter" type="button">进入应用</button>
+</footer>
+</dialog>
+<button type="button" class="firefly-chat-launcher" aria-label="萤火虫，打开对话" aria-haspopup="dialog" aria-controls="firefly-chat-dialog" tabindex="-1" inert>
+  <span class="firefly-launcher-badge">
+    <img src="{{asset:brand/firefly-agent.webp}}" alt="" width="1086" height="1448" draggable="false">
+    <span class="firefly-launcher-title">萤火虫</span>
+  </span>
+  <span class="firefly-launcher-caption" aria-hidden="true">有问题，问萤火虫</span>
+</button>
+<dialog id="firefly-chat-dialog" class="firefly-chat-dialog" aria-labelledby="firefly-chat-title">
+ <div class="firefly-chat-layout">
+<aside class="firefly-chat-history" aria-label="历史对话">
+<div class="firefly-history-heading">
+<h3>历史对话</h3>
+<button type="button" class="firefly-history-close" aria-label="收起历史对话">
+{{icon:close-line}}
+</button>
+</div>
+<button class="firefly-chat-new" type="button">
+{{icon:add-line}}开启新对话</button>
+<div class="firefly-history-list">
+</div>
+</aside>
+<button type="button" class="firefly-history-scrim" aria-label="收起历史对话" tabindex="-1">
+</button>
+<div class="firefly-chat-shell">
+  <header class="firefly-chat-header">
+<button type="button" class="firefly-history-toggle" aria-label="查看历史对话" aria-expanded="false">
+{{icon:menu-line}}
+</button>
+<img src="{{asset:brand/firefly.png}}" alt="" width="40" height="40">
+<div>
+<h2 id="firefly-chat-title">萤火虫</h2>
+</div>
+<button type="button" class="firefly-chat-close" aria-label="关闭对话">
+{{icon:close-line}}
+</button>
+</header>
+  <div class="firefly-chat-messages" role="log" aria-label="对话记录" aria-live="polite" aria-relevant="additions text" tabindex="0">
+<div class="firefly-chat-welcome">
+<span class="firefly-welcome-spark" aria-hidden="true">
+{{icon:shining-line}}
+</span>
+<h3>你好，我是萤火虫</h3>
+<p>教学想法、学习困惑，都可以从这里聊起</p>
+</div>
+</div>
+  <form class="firefly-chat-compose">
+<label class="sr-chat-only" for="firefly-chat-draft">输入消息</label>
+<div class="firefly-compose-box">
+<textarea id="firefly-chat-draft" placeholder="说说你的想法…" rows="1" maxlength="1000">
+</textarea>
+<button type="submit" aria-label="发送消息" disabled>
+{{icon:send-plane-fill}}
+</button>
+</div>
+<span class="firefly-chat-keyhint">Enter 发送 · Shift + Enter 换行</span>
+</form>
+ </div>
+</div>
+</dialog>

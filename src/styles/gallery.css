@@ -1,0 +1,234 @@
+.portal-section{
+  --module-title-gap:56px;
+  --module-row-gap:clamp(22px,1.82vw,36px);
+  display:grid;min-width:0;margin-top:var(--section-gap);column-gap:clamp(27px,3.35vw,68px);
+  row-gap:var(--module-row-gap);align-items:center;position:relative
+}
+@media(max-width:1380px){.portal-section{--module-title-gap:48px}}
+.portal-section>*{min-width:0}
+.portal-section>.portal-module-name{
+  grid-column:1/-1;grid-row:1;place-self:start center;
+  display:grid;justify-items:center;gap:16px;text-align:center;
+  font-size:48px;white-space:nowrap;
+  /* 标题下方已有一行网格间距，补足差值即可保留内容各行的原有间距。 */
+  margin:0 0 calc(var(--module-title-gap) - var(--module-row-gap))
+}
+.library{
+  --media-h:clamp(81px,7.8vw,150px);--block-h:clamp(122px,8.6vw,134px);
+  --grid-gap:16px;--tools-h:43px;
+  --intro-col:minmax(0,43fr);--cards-col:minmax(505px,57fr);
+  grid-template-columns:var(--intro-col) var(--cards-col);column-gap:64px;align-items:stretch
+}
+#classroom{grid-template-columns:var(--cards-col) var(--intro-col)}
+.collection{display:flex;flex-direction:column;align-self:stretch}
+.tools,.filter,.square-link,.page-ctrl,.square-search{display:flex;align-items:center}
+.tools{gap:14px;justify-content:space-between;margin-bottom:24px;min-height:var(--tools-h)}
+body:not(.square-page) .library .filter{align-self:stretch}
+.filter{
+  display:inline-flex;align-items:stretch;gap:2px;padding:3px;
+  background:var(--surface);border:1px solid var(--filter-edge);border-radius:999px
+}
+.filter button{
+  line-height:1.55;min-height:0;padding:7px clamp(13px,1.05vw,21px);border-radius:999px;
+  color:var(--filter-text);font-size:clamp(13px,.99vw,16px);white-space:nowrap;font-weight:500;transition:none
+}
+.filter button[aria-pressed=true]{color:var(--surface);background:var(--filter-selected)}
+.filter button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px}
+@media(hover:hover){
+  .filter button[aria-pressed=false]:enabled:hover{color:var(--accent)}
+}
+@media(forced-colors:active){
+  .filter button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-2px}
+}
+.square-link{gap:8px;font-weight:550;font-size:clamp(14px,1.06vw,17px);padding:8px 0;white-space:nowrap}
+#classroom .filter{justify-content:space-between;width:100%}
+#classroom .filter button{padding-inline:clamp(6px,.74vw,15px);font-size:clamp(12px,.97vw,16px);flex:auto}
+.resource-gallery{
+  --row-h:calc(var(--media-h) + var(--block-h));
+  --two-rows:calc(2 * var(--row-h) + var(--grid-gap));
+  display:grid;align-content:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--grid-gap);flex:1
+}
+.library .resource-copy{flex:auto;display:flex;flex-direction:column}
+.library .resource-copy p{flex:auto;text-wrap:pretty}
+/* Reserve both rows when filtering, including space for wrapping on narrower cards. */
+@media(min-width:961px){
+  body:not(.square-page) .library .resource-gallery{grid-template-rows:repeat(2,minmax(var(--row-h),1fr))}
+  body:not(.square-page) .library .nothing{grid-row:1/-1;min-height:0}
+  .library .resource-copy p{letter-spacing:0}
+}
+@media(min-width:961px) and (max-width:1380px){
+  .library{--block-h:150px}
+  #classroom{--block-h:166px}
+  .library .resource-copy p{margin-top:4px;line-height:1.45}
+}
+@media(min-width:1381px) and (max-width:1799px){
+  #classroom{--block-h:clamp(140px,10vw,159px)}
+}
+.resource-card{
+  --card-pad:24px;width:100%;min-width:0;color:var(--deep);border-radius:calc(var(--radius) * .77);
+  align-self:stretch;display:flex;flex-direction:column
+}
+.resource-card .lib-cover{
+  flex:none;aspect-ratio:auto;height:var(--media-h);overflow:hidden;display:grid;place-items:center;clip-path:none;background:var(--accent-hover);
+  /* 封面左上角向标签内侧收，避免图片从卡片圆角边缘透出。 */
+  border-top-left-radius:calc(var(--radius) * 1.5)
+}
+/* 独立摄影封面按原比例居中裁切，封面上只保留左上角标签。 */
+.resource-card .lib-cover .artwork,.large-cover .artwork{
+  display:block;position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;transition:transform .45s
+}
+.resource-card .folder-tab{--curve:14px;height:clamp(27px,2vw,35px);font-size:clamp(11px,.88vw,14px);padding:0 1.28em;font-weight:550;letter-spacing:0;max-width:88%}
+.resource-card .folder-tab{grid-template-columns:minmax(0,1fr)}
+.resource-card .folder-label{max-width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resource-heading{display:flex;align-items:center;gap:16px}
+.resource-heading h3{flex:1;min-width:0;overflow-wrap:anywhere}
+.resource-card .subject{
+  flex:none;max-width:48%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:2px 8px;border-radius:6px;
+  font-size:14px;line-height:20px;font-weight:500;letter-spacing:0;color:var(--soft);background:var(--bg)
+}
+.resource-copy{position:relative;display:block;padding:var(--card-pad);min-height:var(--block-h)}
+.resource-copy h3{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(15px,1.16vw,20px);line-height:1.46;font-weight:600;color:var(--deep);letter-spacing:.01em}
+.resource-copy p{margin-top:7px;color:var(--soft);font-size:clamp(12px,.875vw,15px);line-height:1.65}
+@media(hover:hover){
+  .resource-card:hover h3{color:var(--accent)}
+  .lilac-root .resource-card.lib:is(a,button:enabled):hover .lib-cover>.artwork{transform:scale(1.055)}
+}
+.library>.section-copy{
+  --copy-inset:36px;--video-inset:16px;
+  padding:var(--copy-inset) var(--copy-inset) var(--video-inset);
+  background:var(--surface);border-radius:32px;container-type:inline-size;
+  display:flex;flex-direction:column;align-items:flex-start
+}
+.library .module-heading{margin-bottom:24px}
+.library .feature-media{margin-top:36px;width:calc(100% + 2 * (var(--copy-inset) - var(--video-inset)));flex-basis:56.25cqw}
+:is(#apps,#classroom) .module-heading>p{font-size:clamp(14px,1.07vw,17px);text-wrap:balance}
+.library .module-heading>p>span{display:inline-block}
+/* Keep the break after the comma unless the full 11-character title fits. */
+@container (max-width:284px){
+  .portal-section.library .module-heading>h2{letter-spacing:-.02em;text-wrap:balance}
+}
+@container (min-width:448px){
+  .library .section-copy h2 br{display:none}
+  .portal-section.library .module-heading>h2{line-height:1}
+}
+.page-ctrl{justify-content:center;gap:16px;margin:22px 0 0;color:var(--soft);font-variant-numeric:tabular-nums}
+.page-ctrl button:first-child svg{transform:rotate(180deg)}
+.nothing{grid-column:1/-1;display:grid;justify-items:center;text-align:center;align-content:center;background:white;border-radius:var(--radius);min-height:var(--two-rows);padding:28px 18px;gap:8px}
+.nothing .ri{width:62px;height:62px;color:var(--accent);margin-bottom:10px}
+.nothing h3{font-size:clamp(18px,1.5vw,23px);font-weight:600}
+.nothing p{color:var(--soft);font-size:14px}
+.nothing .pill{margin-top:16px}
+.square-page :is(.nav-links,.topnav .portal-auth,.mobile-menu,.home-screen,#portal-content>section:not(#apps),#apps .portal-module-name,#apps .section-copy,#apps .square-link){display:none}
+.plaza-back{position:relative;top:calc(24px - var(--plaza-block));justify-self:start;min-height:40px;gap:10px;font-weight:550}
+.square-page #apps{grid-template-columns:100%;row-gap:var(--module-title-gap);margin:0 auto 60px}
+@media(min-width:961px){.square-page .resource-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.plaza-banner{
+  --plaza-inset:64px;
+  --plaza-block:calc(var(--plaza-inset) - 32px);
+  --art-h:clamp(332px,44.5vw,424px);
+  --plaza-sky-mask:linear-gradient(90deg,transparent 37%,black 58%);
+  --plaza-lower-sky-mask:linear-gradient(90deg,transparent calc(80% - var(--art-h) * 1.53),black calc(80% - var(--art-h) * 1.25));
+  position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-rows:auto 1fr;
+  align-items:center;row-gap:8px;background:var(--plaza-sky);
+  border-radius:calc(var(--radius) + 4px);padding:var(--plaza-block) var(--plaza-inset) 48px 48px;
+  min-height:clamp(140px,14vw - 40px,224px)
+}
+.plaza-banner>div{align-self:end}
+/* 3:1 原图中的镜身位于 64%，等比放大后将它对准横幅的 80%。 */
+.plaza-banner::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url("{{asset:art/plaza-telescope.webp}}") no-repeat;
+  background-size:auto var(--art-h);
+  background-position:calc(80% + var(--art-h) * .48) calc(100% + var(--art-h) * .05);
+  /* Blend only the empty sky; the edited mountain slopes exit the image naturally. */
+  mask-image:var(--plaza-sky-mask),var(--plaza-lower-sky-mask),linear-gradient(to bottom,transparent 71%,black 87%);
+  mask-composite:add,intersect
+}
+@media(max-width:1080px){
+  .plaza-banner{--plaza-lower-sky-mask:linear-gradient(90deg,transparent calc(80% - var(--art-h) * 1.1),black calc(80% - var(--art-h) * .88))}
+  .plaza-banner::before{background-image:url("{{asset:art/plaza-telescope-compact.webp}}")}
+}
+.plaza-banner .kicker{justify-content:flex-start;font-size:clamp(11px,.9vw,14px);gap:9px;color:var(--soft)}
+.plaza-banner h1{font-weight:650;letter-spacing:.025em;font-size:48px;text-wrap:balance;margin-top:6px;line-height:1.35}
+.square-search,.square-manage{height:48px;background:var(--surface);border:1px solid var(--line)}
+.square-search{width:clamp(205px,21vw,366px);min-width:0;border-radius:50px;gap:8px;padding:0 15px;margin-left:auto}
+.square-manage{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 24px;border-radius:999px;white-space:nowrap;color:var(--deep);font-weight:500}
+@media(hover:hover){.square-manage:hover{color:var(--accent)}}
+.square-search svg{color:var(--faint)}
+.square-search input{border:0;background:transparent;outline:0;width:100%;min-width:0;font-size:16px;padding:0}
+.square-search input::placeholder{color:var(--faint)}
+.square-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus-halo)}
+.square-page .nothing{min-height:clamp(350px,42vh,580px)}
+@media(min-width:961px) and (max-width:1180px){
+  .resource-copy h3{font-size:14px}
+  #classroom .filter{gap:0}
+  #classroom .filter button{padding-inline:4px;font-size:12px}
+}
+@media(max-width:1080px){
+  .tools{gap:10px}
+  .square-page .filter button{padding-inline:10px}
+}
+@media(max-width:960px){
+  .library,#classroom{grid-template-columns:100%}
+  .library{--media-h:14vw;--block-h:98px}
+  #classroom .section-copy{grid-row:2}
+  .square-page #apps>.section-copy{display:none!important}
+  .square-page .tools{flex-wrap:wrap}
+  .square-page .filter{order:4;margin-right:auto}
+  .square-page .square-search{margin-left:0;flex:1 0 38%}
+}
+@media(max-width:740px){
+  .portal-section{--module-title-gap:40px}
+  .portal-section>.portal-module-name{gap:12px}
+  .library{--media-h:23vw;--block-h:92px;--module-row-gap:17px}
+  /* 窄屏换行时让广场入口排在上面，筛选栏始终紧邻卡片。 */
+  .tools{flex-wrap:wrap-reverse;gap:8px;min-height:0}
+  .filter{gap:0;flex-shrink:0;max-width:100%}
+  .square-link{font-size:13px;gap:4px;padding:5px 0;margin-left:auto}
+  .filter button,.square-page .filter button{padding:7px clamp(7px,2vw,11px);font-size:12px}
+  #classroom .filter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:21px;gap:1px}
+  #classroom .filter button{padding:7px 1px;font-size:12px}
+  .resource-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .resource-card{border-radius:15px}
+  .resource-card .folder-tab{font-size:11px;--curve:10px;padding:0 10px;height:24px}
+  .resource-copy h3{letter-spacing:0}
+  .resource-copy p{font-size:12px;line-height:1.55;margin-top:5px}
+  .plaza-back{font-size:12px;gap:5px}
+  .plaza-banner{
+    --plaza-inset:clamp(20px,5.4vw,40px);
+    --plaza-block:calc(var(--plaza-inset) - 8px);
+    --art-h:clamp(216px,61vw,238px + 9vw);
+    --plaza-sky-mask:linear-gradient(90deg,transparent max(142px,38%),black max(158px,50%));
+    min-height:clamp(164px,14vw - 16px,248px)
+  }
+  .plaza-banner h1{font-size:clamp(26px,7.6vw,36px)}
+  .plaza-banner .kicker{font-size:9px;gap:5px}
+  .square-page .tools{gap:10px}
+  .square-page .square-search{flex:1 0 100%}
+  .square-page .filter{width:100%;order:4}
+  .square-page .filter button{flex:auto;font-size:13px}
+  .nothing{min-height:260px}
+}
+@media(max-width:530px){.square-page .tools :is(.square-manage,.plaza-create){flex:1}}
+@media(max-width:389px){
+  .library{--block-h:105px}
+}
+
+@media(max-width:740px){
+  .resource-copy{min-height:0}
+  .resource-copy h3{font-size:clamp(13px,3.42vw,15px)}
+  .portal-section .tools{min-width:0}
+}
+
+/* Keep filter labels readable when the collection occupies a narrow column. */
+.library .collection{container-type:inline-size}
+@container (max-width:700px){
+  #classroom .filter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:20px}
+  #classroom .filter button{padding-inline:2px}
+  .tools{flex-wrap:wrap-reverse}
+}
+@container (max-width:360px){
+  #classroom .filter{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .filter{flex-wrap:wrap;border-radius:20px}
+}
