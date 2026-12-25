@@ -26,8 +26,9 @@
 }
 .module-tabs>button:first-child{padding-block-start:2px}
 .module-tabs .scene-title{
+  --control-text-size:24px;
   display:flex;align-items:center;gap:9px;white-space:nowrap;
-  font:550 clamp(17px,1.34vw,22px)/1.4 var(--type)
+  font:700 var(--control-text-size)/1.4 var(--type)
 }
 .module-tabs .scene-title .ri{width:20px;height:20px}
 .module-tabs .scene-note{font:400 clamp(14px,1.05vw,17px)/1.65 var(--type);text-wrap:pretty}
@@ -90,7 +91,6 @@
   #superboard .module-heading{grid-area:1/1/3/2;align-self:end}
   #superboard .module-tabs{grid-area:1/2/4/3}
   .module-tabs>button{padding-block:13px}
-  .module-tabs .scene-title{font-size:17px}
   .module-tabs .scene-note{font-size:14px}
 }
 @media(max-width:740px){
@@ -100,7 +100,7 @@
   #superboard .section-copy{display:flex;gap:14px;align-items:flex-start}
   #superboard .module-heading{align-self:auto}
   .module-tabs>button{padding-block:14px;gap:5px}
-  .module-tabs .scene-title{font-size:16px;gap:8px}
+  .module-tabs .scene-title{gap:8px}
   .module-upgrade .module-actions{margin-top:4px}
   #superboard{padding:19px 15px 15px}
 }
