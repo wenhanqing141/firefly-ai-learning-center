@@ -17,6 +17,7 @@
 #superboard .section-copy,#research .a4-copy,#evaluation .section-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(18px,1.65vw,28px)}
 /* All three scenes stay visible. The active divider follows the video clock. */
 .module-tabs{width:100%;display:grid;grid-template-columns:minmax(0,1fr);background:var(--surface)}
+#research .module-tabs,#evaluation .module-tabs{background:transparent}
 .module-tabs>button{
   display:grid;justify-items:start;gap:clamp(5px,.5vw,9px);position:relative;
   width:100%;min-width:0;min-height:64px;padding:clamp(14px,1.22vw,23px) 0;
